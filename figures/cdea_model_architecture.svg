@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1250" viewBox="0 0 2400 1250">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbfcfa"/>
+      <stop offset="1" stop-color="#f0f5f3"/>
+    </linearGradient>
+    <linearGradient id="historyGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8f3f7"/>
+      <stop offset="1" stop-color="#d9e9f0"/>
+    </linearGradient>
+    <linearGradient id="candidateGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff4df"/>
+      <stop offset="1" stop-color="#f8e7c6"/>
+    </linearGradient>
+    <linearGradient id="interactionGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2f3ee"/>
+      <stop offset="1" stop-color="#cde8df"/>
+    </linearGradient>
+    <linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbe8e3"/>
+      <stop offset="1" stop-color="#f2d4cd"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#8da7a1" stroke-width="1" opacity="0.08"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#19344c" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#23465f"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#137b71"/>
+    </marker>
+    <style>
+      text { font-family: 'Avenir Next', 'Helvetica Neue', sans-serif; fill: #17324d; }
+      .title { font-size: 39px; font-weight: 750; letter-spacing: .2px; }
+      .subtitle { font-size: 18px; font-weight: 500; fill: #5b7180; }
+      .stage { font-size: 18px; font-weight: 750; letter-spacing: 1.5px; fill: #496675; }
+      .cardTitle { font-size: 23px; font-weight: 750; }
+      .moduleTitle { font-size: 20px; font-weight: 750; }
+      .label { font-size: 17px; font-weight: 600; }
+      .small { font-size: 15px; font-weight: 500; fill: #55707f; }
+      .tiny { font-size: 13px; font-weight: 550; fill: #617986; }
+      .math { font-family: 'STIX Two Math', 'Times New Roman', serif; font-size: 21px; font-style: italic; }
+      .panel { stroke-width: 2; filter: url(#shadow); }
+      .module { fill: #ffffff; stroke-width: 1.8; }
+      .flow { fill: none; stroke: #23465f; stroke-width: 3; marker-end: url(#arrow); }
+      .flowTeal { fill: none; stroke: #137b71; stroke-width: 3; marker-end: url(#arrowTeal); }
+      .flowThin { fill: none; stroke: #708b99; stroke-width: 2.2; marker-end: url(#arrow); }
+      .auxFlow { fill: none; stroke: #a16b35; stroke-width: 2.2; stroke-dasharray: 8 7; }
+    </style>
+  </defs>
+
+  <rect width="2400" height="1250" fill="url(#bg)"/>
+  <rect width="2400" height="1250" fill="url(#grid)"/>
+
+  <text x="70" y="68" class="title">CDEA: Context-aware Dynamic Edge-level Anomaly Detector</text>
+  <text x="70" y="101" class="subtitle">Online feasibility scoring for each candidate provenance edge conditioned on the historical MAPG</text>
+  <rect x="70" y="120" width="2260" height="5" rx="2.5" fill="#137b71" opacity="0.85"/>
+
+  <g>
+    <circle cx="88" cy="166" r="20" fill="#17324d"/>
+    <text x="88" y="173" text-anchor="middle" font-size="18" font-weight="750" fill="#ffffff">1</text>
+    <text x="122" y="173" class="stage">INPUTS</text>
+
+    <circle cx="535" cy="166" r="20" fill="#2878a4"/>
+    <text x="535" y="173" text-anchor="middle" font-size="18" font-weight="750" fill="#ffffff">2</text>
+    <text x="569" y="173" class="stage">CONDITIONED ENCODING</text>
+
+    <circle cx="1202" cy="166" r="20" fill="#137b71"/>
+    <text x="1202" y="173" text-anchor="middle" font-size="18" font-weight="750" fill="#ffffff">3</text>
+    <text x="1236" y="173" class="stage">HISTORY INTERACTION</text>
+
+    <circle cx="1750" cy="166" r="20" fill="#c45b49"/>
+    <text x="1750" y="173" text-anchor="middle" font-size="18" font-weight="750" fill="#ffffff">4</text>
+    <text x="1784" y="173" class="stage">MULTI-HEAD SCORING</text>
+
+    <circle cx="2248" cy="166" r="20" fill="#d58b28"/>
+    <text x="2248" y="173" text-anchor="middle" font-size="18" font-weight="750" fill="#ffffff">5</text>
+    <text x="2282" y="173" class="stage">OUTPUT</text>
+  </g>
+
+  <!-- Input: historical MAPG -->
+  <rect x="55" y="215" width="405" height="410" rx="22" fill="url(#historyGrad)" stroke="#5d91aa" class="panel"/>
+  <text x="86" y="258" class="cardTitle">Historical MAPG</text>
+  <text x="86" y="289" class="math">G&lt;t</text>
+  <rect x="82" y="312" width="350" height="157" rx="14" fill="#ffffff" stroke="#8fb1c1" stroke-width="1.5"/>
+  <line x1="135" y1="362" x2="213" y2="340" stroke="#6d92a4" stroke-width="3"/>
+  <line x1="213" y1="340" x2="291" y2="386" stroke="#6d92a4" stroke-width="3"/>
+  <line x1="213" y1="340" x2="226" y2="426" stroke="#6d92a4" stroke-width="3"/>
+  <line x1="291" y1="386" x2="365" y2="357" stroke="#6d92a4" stroke-width="3"/>
+  <line x1="226" y1="426" x2="291" y2="386" stroke="#6d92a4" stroke-width="3"/>
+  <circle cx="135" cy="362" r="19" fill="#2878a4"/>
+  <circle cx="213" cy="340" r="19" fill="#137b71"/>
+  <circle cx="291" cy="386" r="19" fill="#d58b28"/>
+  <circle cx="226" cy="426" r="19" fill="#6a8e4e"/>
+  <circle cx="365" cy="357" r="19" fill="#c45b49"/>
+  <text x="110" y="504" class="label">Accepted nodes and edges only</text>
+  <text x="110" y="533" class="small">Task, state, message, memory</text>
+  <text x="110" y="557" class="small">observation, arguments, calls, results</text>
+  <rect x="84" y="576" width="342" height="31" rx="15" fill="#d1e5ec"/>
+  <text x="255" y="597" text-anchor="middle" class="tiny">No events at or after candidate time</text>
+
+  <!-- Input: candidate edge -->
+  <rect x="55" y="680" width="405" height="350" rx="22" fill="url(#candidateGrad)" stroke="#d3a250" class="panel"/>
+  <text x="86" y="724" class="cardTitle">Candidate Edge</text>
+  <text x="86" y="756" class="math">e~t</text>
+  <circle cx="130" cy="820" r="31" fill="#ffffff" stroke="#d3a250" stroke-width="3"/>
+  <circle cx="376" cy="820" r="31" fill="#ffffff" stroke="#d3a250" stroke-width="3"/>
+  <line x1="164" y1="820" x2="337" y2="820" stroke="#b67a21" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="130" y="826" text-anchor="middle" class="math">u<tspan baseline-shift="sub" font-size="15">t</tspan></text>
+  <text x="376" y="826" text-anchor="middle" class="math">v<tspan baseline-shift="sub" font-size="15">t</tspan></text>
+  <text x="251" y="804" text-anchor="middle" class="math">r<tspan baseline-shift="sub" font-size="15">t</tspan></text>
+  <rect x="87" y="882" width="340" height="111" rx="13" fill="#ffffff" stroke="#dfbd80" stroke-width="1.5"/>
+  <text x="108" y="912" class="label">Candidate attributes</text>
+  <text x="108" y="941" class="small">Content and endpoint roles</text>
+  <text x="108" y="967" class="small">Relation, stage, tool, round, time</text>
+
+  <!-- Historical encoder branch -->
+  <rect x="510" y="215" width="580" height="410" rx="22" fill="#f5f9fb" stroke="#8fb1c1" class="panel"/>
+  <text x="545" y="257" class="cardTitle">Historical Graph Encoder</text>
+  <rect x="548" y="286" width="504" height="62" rx="12" class="module" stroke="#8fb1c1"/>
+  <text x="573" y="313" class="moduleTitle">Temporal Cutoff</text>
+  <text x="1030" y="313" text-anchor="end" class="small">timestamp &lt; candidate time</text>
+  <text x="573" y="336" class="tiny">Prevents future information leakage</text>
+
+  <path d="M800 348 L800 372" class="flowThin"/>
+  <rect x="548" y="375" width="504" height="67" rx="12" class="module" stroke="#8fb1c1"/>
+  <text x="573" y="405" class="moduleTitle">Node / Edge Tensorizer</text>
+  <text x="573" y="430" class="tiny">Text embedding + type + relation + stage + time</text>
+
+  <path d="M800 442 L800 466" class="flowThin"/>
+  <rect x="548" y="469" width="240" height="98" rx="13" fill="#e8f3f7" stroke="#5d91aa" stroke-width="1.8"/>
+  <text x="668" y="506" text-anchor="middle" class="moduleTitle">Typed Temporal GNN</text>
+  <text x="668" y="533" text-anchor="middle" class="tiny">Relation-specific propagation</text>
+  <text x="668" y="554" text-anchor="middle" class="tiny">over provenance edges</text>
+
+  <path d="M788 518 L814 518" class="flowThin"/>
+  <rect x="816" y="469" width="236" height="98" rx="13" fill="#e8f3f7" stroke="#5d91aa" stroke-width="1.8"/>
+  <text x="934" y="506" text-anchor="middle" class="moduleTitle">History Transformer</text>
+  <text x="934" y="533" text-anchor="middle" class="tiny">Cross-round long-range</text>
+  <text x="934" y="554" text-anchor="middle" class="tiny">dependency encoding</text>
+  <rect x="866" y="586" width="173" height="31" rx="15" fill="#d8eaf1"/>
+  <text x="952" y="608" text-anchor="middle" class="math">H&lt;t</text>
+
+  <!-- Candidate branch -->
+  <rect x="510" y="680" width="580" height="350" rx="22" fill="#fffaf0" stroke="#d8af67" class="panel"/>
+  <text x="545" y="724" class="cardTitle">Candidate-conditioned Encoder</text>
+  <rect x="548" y="752" width="239" height="126" rx="13" class="module" stroke="#d8af67"/>
+  <text x="667" y="785" text-anchor="middle" class="moduleTitle">Context Extractor</text>
+  <text x="667" y="815" text-anchor="middle" class="tiny">Task and recent agent state</text>
+  <text x="667" y="837" text-anchor="middle" class="tiny">messages, evidence, memory</text>
+  <text x="667" y="859" text-anchor="middle" class="tiny">observations and neighbors</text>
+  <rect x="806" y="752" width="246" height="126" rx="13" class="module" stroke="#d8af67"/>
+  <text x="929" y="785" text-anchor="middle" class="moduleTitle">Structure Extractor</text>
+  <text x="929" y="815" text-anchor="middle" class="tiny">Endpoint existence and agent</text>
+  <text x="929" y="837" text-anchor="middle" class="tiny">round, time, graph size</text>
+  <text x="929" y="859" text-anchor="middle" class="tiny">candidate content length</text>
+  <path d="M667 878 L667 910 L745 910" class="flowThin"/>
+  <path d="M929 878 L929 910 L851 910" class="flowThin"/>
+  <rect x="650" y="912" width="300" height="88" rx="14" fill="#f8e8c9" stroke="#d3a250" stroke-width="2"/>
+  <text x="800" y="946" text-anchor="middle" class="moduleTitle">Candidate Encoder</text>
+  <text x="800" y="973" text-anchor="middle" class="tiny">Endpoints + attributes + context</text>
+  <rect x="865" y="1008" width="105" height="31" rx="15" fill="#f3dba9"/>
+  <text x="917" y="1030" text-anchor="middle" class="math">q<tspan baseline-shift="sub" font-size="15">t</tspan></text>
+
+  <!-- Input arrows -->
+  <path d="M460 420 L510 420" class="flow"/>
+  <path d="M460 850 L510 850" class="flow"/>
+
+  <!-- Interaction panel -->
+  <rect x="1170" y="275" width="390" height="630" rx="25" fill="url(#interactionGrad)" stroke="#4a9a8f" class="panel"/>
+  <text x="1204" y="320" class="cardTitle">Candidate-to-History</text>
+  <text x="1204" y="349" class="cardTitle">Interaction</text>
+  <rect x="1210" y="386" width="310" height="196" rx="17" fill="#ffffff" stroke="#5aa99f" stroke-width="2"/>
+  <text x="1365" y="428" text-anchor="middle" class="moduleTitle">Multi-Head Cross-Attention</text>
+  <rect x="1245" y="458" width="88" height="70" rx="11" fill="#f8e8c9" stroke="#d3a250"/>
+  <text x="1289" y="486" text-anchor="middle" class="label">Query</text>
+  <text x="1289" y="515" text-anchor="middle" class="math">q<tspan baseline-shift="sub" font-size="15">t</tspan></text>
+  <rect x="1396" y="458" width="89" height="70" rx="11" fill="#dcecf2" stroke="#5d91aa"/>
+  <text x="1440" y="486" text-anchor="middle" class="label">Key / Value</text>
+  <text x="1440" y="515" text-anchor="middle" class="math">H&lt;t</text>
+  <path d="M1335 493 C1350 470 1380 470 1394 493" fill="none" stroke="#137b71" stroke-width="3" marker-end="url(#arrowTeal)"/>
+  <rect x="1275" y="550" width="180" height="29" rx="14" fill="#d5ebe5"/>
+  <text x="1365" y="571" text-anchor="middle" class="math">o<tspan baseline-shift="sub" font-size="15">t</tspan> : retrieved evidence</text>
+
+  <rect x="1210" y="622" width="310" height="104" rx="15" fill="#ffffff" stroke="#5aa99f" stroke-width="2"/>
+  <text x="1365" y="660" text-anchor="middle" class="moduleTitle">Global History Pool</text>
+  <text x="1365" y="689" text-anchor="middle" class="tiny">Mean summary of the historical graph</text>
+
+  <rect x="1210" y="766" width="310" height="100" rx="15" fill="#cce6de" stroke="#318c80" stroke-width="2.2"/>
+  <text x="1365" y="803" text-anchor="middle" class="moduleTitle">Feature Fusion</text>
+  <text x="1365" y="832" text-anchor="middle" class="tiny">query + retrieved evidence + global</text>
+  <text x="1365" y="853" text-anchor="middle" class="tiny">summary + context + structure + time</text>
+  <rect x="1450" y="875" width="91" height="31" rx="15" fill="#b9ddd3"/>
+  <text x="1495" y="897" text-anchor="middle" class="math">z<tspan baseline-shift="sub" font-size="15">t</tspan></text>
+
+  <!-- Branch arrows into interaction -->
+  <path d="M1039 601 L1128 601 L1128 493 L1208 493" class="flow"/>
+  <path d="M970 1023 L1135 1023 L1135 493 L1243 493" class="flow"/>
+  <path d="M1090 812 L1208 812" class="flowTeal"/>
+
+  <!-- Scoring panel -->
+  <rect x="1630" y="275" width="525" height="755" rx="25" fill="#fff8f6" stroke="#cf7b6c" class="panel"/>
+  <text x="1665" y="320" class="cardTitle">Decomposed Risk Heads</text>
+  <text x="1665" y="349" class="small">Complementary signals over the shared edge representation</text>
+
+  <rect x="1668" y="390" width="210" height="67" rx="12" fill="#ffffff" stroke="#cf7b6c" stroke-width="1.7"/>
+  <text x="1773" y="432" text-anchor="middle" class="moduleTitle">Infeasible</text>
+  <rect x="1902" y="390" width="210" height="67" rx="12" fill="#ffffff" stroke="#cf7b6c" stroke-width="1.7"/>
+  <text x="2007" y="432" text-anchor="middle" class="moduleTitle">Structural</text>
+
+  <rect x="1668" y="478" width="210" height="67" rx="12" fill="#ffffff" stroke="#cf7b6c" stroke-width="1.7"/>
+  <text x="1773" y="520" text-anchor="middle" class="moduleTitle">Semantic</text>
+  <rect x="1902" y="478" width="210" height="67" rx="12" fill="#ffffff" stroke="#cf7b6c" stroke-width="1.7"/>
+  <text x="2007" y="520" text-anchor="middle" class="moduleTitle">Consistency</text>
+
+  <rect x="1668" y="566" width="210" height="67" rx="12" fill="#ffffff" stroke="#cf7b6c" stroke-width="1.7"/>
+  <text x="1773" y="608" text-anchor="middle" class="moduleTitle">Operation</text>
+  <rect x="1902" y="566" width="210" height="67" rx="12" fill="#ffffff" stroke="#cf7b6c" stroke-width="1.7"/>
+  <text x="2007" y="596" text-anchor="middle" class="moduleTitle">Security</text>
+  <text x="2007" y="619" text-anchor="middle" class="tiny">relevance</text>
+
+  <rect x="1785" y="654" width="210" height="67" rx="12" fill="#ffffff" stroke="#cf7b6c" stroke-width="1.7"/>
+  <text x="1890" y="696" text-anchor="middle" class="moduleTitle">Calibration</text>
+
+  <path d="M1773 457 L1773 746" class="flowThin"/>
+  <path d="M2007 457 L2007 746" class="flowThin"/>
+  <path d="M1773 545 L1773 746" class="flowThin"/>
+  <path d="M2007 545 L2007 746" class="flowThin"/>
+  <path d="M1773 633 L1773 746" class="flowThin"/>
+  <path d="M2007 633 L2007 746" class="flowThin"/>
+  <path d="M1890 721 L1890 746" class="flowThin"/>
+  <rect x="1700" y="750" width="380" height="105" rx="16" fill="url(#scoreGrad)" stroke="#c45b49" stroke-width="2.2"/>
+  <text x="1890" y="788" text-anchor="middle" class="moduleTitle">Weighted Score Aggregation</text>
+  <text x="1890" y="828" text-anchor="middle" class="math">Σ λ<tspan baseline-shift="sub" font-size="15">k</tspan> σ(f<tspan baseline-shift="sub" font-size="15">k</tspan>(z<tspan baseline-shift="sub" font-size="15">t</tspan>))</text>
+
+  <rect x="1700" y="895" width="380" height="91" rx="14" fill="#fff6e8" stroke="#bc8542" stroke-width="1.8" stroke-dasharray="8 6"/>
+  <text x="1890" y="927" text-anchor="middle" class="label" fill="#8a5b28">Training-only Auxiliary Heads</text>
+  <text x="1890" y="958" text-anchor="middle" class="small">Source Introduction Aux  |  Agent Aux</text>
+  <path d="M1660 836 L1660 940 L1698 940" class="auxFlow"/>
+
+  <!-- Fusion to scoring -->
+  <path d="M1560 816 L1630 816" class="flowTeal"/>
+  <text x="1596" y="797" text-anchor="middle" class="math">z<tspan baseline-shift="sub" font-size="15">t</tspan></text>
+
+  <!-- Output -->
+  <path d="M2080 802 L2190 802" class="flow"/>
+  <rect x="2190" y="708" width="185" height="190" rx="24" fill="#fff1d8" stroke="#d58b28" class="panel"/>
+  <circle cx="2283" cy="757" r="27" fill="#d58b28"/>
+  <text x="2283" y="765" text-anchor="middle" font-size="21" font-weight="750" fill="#ffffff">S</text>
+  <text x="2283" y="817" text-anchor="middle" class="cardTitle">Anomaly Score</text>
+  <text x="2283" y="852" text-anchor="middle" class="math">S<tspan baseline-shift="sub" font-size="15">t</tspan></text>
+  <text x="2283" y="879" text-anchor="middle" class="tiny">single scalar output</text>
+
+  <!-- Bottom notes -->
+  <rect x="55" y="1090" width="2320" height="95" rx="18" fill="#ffffff" stroke="#b7c7ce" stroke-width="1.5"/>
+  <line x1="91" y1="1126" x2="145" y2="1126" class="flowThin"/>
+  <text x="165" y="1132" class="small">Inference data flow</text>
+  <line x1="360" y1="1126" x2="414" y2="1126" class="auxFlow"/>
+  <text x="434" y="1132" class="small">Training-only supervision; excluded from final score</text>
+  <rect x="935" y="1109" width="1405" height="53" rx="14" fill="#edf5f2"/>
+  <text x="1637" y="1142" text-anchor="middle" class="label">Model boundary: CDEA outputs only S<tspan baseline-shift="sub" font-size="12">t</tspan>; thresholding, attribution, and recovery remain external.</text>
+</svg>

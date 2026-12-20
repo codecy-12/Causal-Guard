@@ -1,0 +1,372 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1152" viewBox="0 0 2048 1152">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#eef5f4"/>
+    </linearGradient>
+    <linearGradient id="titleLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="0.55" stop-color="#2563a6"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f2942" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrowNavy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#17324d"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc5a55"/>
+    </marker>
+    <style>
+      .title { font: 700 45px 'Avenir Next', 'Helvetica Neue', sans-serif; fill: #102a43; letter-spacing: .3px; }
+      .subtitle { font: 500 20px 'Avenir Next', 'Helvetica Neue', sans-serif; fill: #527080; }
+      .moduleTitle { font: 700 28px 'Avenir Next', 'Helvetica Neue', sans-serif; fill: #102a43; }
+      .moduleSub { font: 600 17px 'Avenir Next', 'Helvetica Neue', sans-serif; fill: #527080; }
+      .label { font: 600 16px 'Avenir Next', 'Helvetica Neue', sans-serif; fill: #17324d; }
+      .small { font: 500 14px 'Avenir Next', 'Helvetica Neue', sans-serif; fill: #527080; }
+      .tiny { font: 600 12px 'Avenir Next', 'Helvetica Neue', sans-serif; fill: #527080; }
+      .white { fill: #ffffff; }
+      .panel { stroke-width: 2; filter: url(#shadow); }
+      .edge { fill: none; stroke: #668596; stroke-width: 3; }
+      .edgeThin { fill: none; stroke: #9ab0bb; stroke-width: 2; }
+      .edgeTeal { fill: none; stroke: #0f766e; stroke-width: 4; }
+      .edgeRed { fill: none; stroke: #dc5a55; stroke-width: 5; }
+      .candidate { fill: none; stroke: #d97706; stroke-width: 5; stroke-dasharray: 10 7; }
+    </style>
+  </defs>
+
+  <rect width="2048" height="1152" fill="url(#bg)"/>
+  <circle cx="88" cy="78" r="34" fill="#0f766e" opacity="0.12"/>
+  <circle cx="1960" cy="84" r="42" fill="#2563a6" opacity="0.10"/>
+
+  <text x="1024" y="73" text-anchor="middle" class="title">Causal-Guard: Four-Module Overview</text>
+  <text x="1024" y="110" text-anchor="middle" class="subtitle">Runtime provenance, context-aware dynamic edge detection, operational attribution, and non-disruptive recovery</text>
+  <rect x="302" y="132" width="1444" height="6" rx="3" fill="url(#titleLine)"/>
+
+  <!-- Runtime input -->
+  <g transform="translate(28,175)">
+    <rect x="0" y="0" width="174" height="820" rx="26" fill="#ffffff" stroke="#b9cbd3" stroke-width="2" filter="url(#shadow)"/>
+    <text x="87" y="45" text-anchor="middle" class="label">LLM-based</text>
+    <text x="87" y="67" text-anchor="middle" class="label">Multi-Agent</text>
+    <text x="87" y="89" text-anchor="middle" class="label">System</text>
+
+    <circle cx="55" cy="151" r="25" fill="#d9f0ed" stroke="#0f766e" stroke-width="3"/>
+    <circle cx="119" cy="151" r="25" fill="#dceafb" stroke="#2563a6" stroke-width="3"/>
+    <circle cx="87" cy="216" r="25" fill="#fff0d6" stroke="#d97706" stroke-width="3"/>
+    <path d="M78 151 H95" class="edgeThin" marker-end="url(#arrowNavy)"/>
+    <path d="M111 172 L96 194" class="edgeThin" marker-end="url(#arrowNavy)"/>
+    <path d="M75 194 L62 174" class="edgeThin" marker-end="url(#arrowNavy)"/>
+    <text x="87" y="258" text-anchor="middle" class="tiny">agent messages</text>
+
+    <rect x="25" y="301" width="124" height="60" rx="10" fill="#edf7f5" stroke="#58a69f" stroke-width="2"/>
+    <path d="M42 317 H85 M42 329 H129 M42 341 H115" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+    <text x="87" y="383" text-anchor="middle" class="small">External Doc</text>
+
+    <ellipse cx="87" cy="435" rx="54" ry="17" fill="#fff4dc" stroke="#d8a03a" stroke-width="2"/>
+    <rect x="33" y="435" width="108" height="43" fill="#fff4dc" stroke="#d8a03a" stroke-width="2"/>
+    <ellipse cx="87" cy="478" rx="54" ry="17" fill="#ffe9ba" stroke="#d8a03a" stroke-width="2"/>
+    <text x="87" y="518" text-anchor="middle" class="small">Long Memory</text>
+
+    <rect x="29" y="560" width="116" height="76" rx="15" fill="#e7effa" stroke="#4e7fb9" stroke-width="2"/>
+    <circle cx="59" cy="589" r="13" fill="#2563a6" opacity="0.8"/>
+    <path d="M82 579 H128 M82 593 H119 M45 616 H128" stroke="#4e7fb9" stroke-width="3" stroke-linecap="round"/>
+    <text x="87" y="664" text-anchor="middle" class="small">Tool Observation</text>
+
+    <rect x="37" y="707" width="100" height="54" rx="14" fill="#fce7e5" stroke="#dc5a55" stroke-width="2"/>
+    <path d="M58 735 H112" stroke="#dc5a55" stroke-width="5" stroke-linecap="round" marker-end="url(#arrowRed)"/>
+    <text x="87" y="790" text-anchor="middle" class="small">Runtime Events</text>
+  </g>
+
+  <path d="M205 585 H235" stroke="#17324d" stroke-width="5" marker-end="url(#arrowNavy)"/>
+
+  <!-- Module 1 -->
+  <g transform="translate(244,175)">
+    <rect class="panel" x="0" y="0" width="414" height="820" rx="28" fill="#edf8f6" stroke="#79b8b1"/>
+    <circle cx="45" cy="45" r="27" fill="#0f766e"/>
+    <text x="45" y="54" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="26" font-weight="700" fill="#fff">1</text>
+    <text x="82" y="43" class="moduleTitle">MAPG Construction</text>
+    <text x="82" y="70" class="moduleSub">Events -&gt; Runtime Provenance Graph</text>
+    <line x1="25" y1="99" x2="389" y2="99" stroke="#a8d3ce" stroke-width="2"/>
+
+    <!-- events -->
+    <g transform="translate(25,129)">
+      <rect x="0" y="0" width="109" height="62" rx="12" fill="#fff" stroke="#8ebdb8" stroke-width="2"/>
+      <text x="54" y="27" text-anchor="middle" class="small">Normalize</text>
+      <text x="54" y="47" text-anchor="middle" class="tiny">event log</text>
+      <path d="M113 31 H153" class="edgeTeal" marker-end="url(#arrowTeal)"/>
+      <rect x="158" y="0" width="104" height="62" rx="12" fill="#fff" stroke="#8ebdb8" stroke-width="2"/>
+      <text x="210" y="27" text-anchor="middle" class="small">Instantiate</text>
+      <text x="210" y="47" text-anchor="middle" class="tiny">typed nodes</text>
+      <path d="M266 31 H305" class="edgeTeal" marker-end="url(#arrowTeal)"/>
+      <rect x="310" y="0" width="54" height="62" rx="12" fill="#fff" stroke="#8ebdb8" stroke-width="2"/>
+      <text x="337" y="26" text-anchor="middle" class="tiny">time</text>
+      <text x="337" y="45" text-anchor="middle" class="tiny">unfold</text>
+    </g>
+
+    <!-- graph -->
+    <g transform="translate(30,255)">
+      <text x="177" y="0" text-anchor="middle" class="label">Historical Graph G&lt;t</text>
+      <path d="M53 96 L120 55 L188 100 L259 55 L326 99" class="edge" marker-end="url(#arrowNavy)"/>
+      <path d="M53 96 L120 151 L188 100 L259 151 L326 99" class="edgeThin"/>
+      <path d="M120 55 L120 151 M259 55 L259 151" class="edgeThin"/>
+      <circle cx="53" cy="96" r="23" fill="#dceafb" stroke="#2563a6" stroke-width="3"/>
+      <circle cx="120" cy="55" r="23" fill="#d9f0ed" stroke="#0f766e" stroke-width="3"/>
+      <circle cx="120" cy="151" r="23" fill="#fff0d6" stroke="#d97706" stroke-width="3"/>
+      <circle cx="188" cy="100" r="25" fill="#e4e6f7" stroke="#5865a8" stroke-width="3"/>
+      <circle cx="259" cy="55" r="23" fill="#d9f0ed" stroke="#0f766e" stroke-width="3"/>
+      <circle cx="259" cy="151" r="23" fill="#e7effa" stroke="#4e7fb9" stroke-width="3"/>
+      <rect x="303" y="76" width="46" height="46" rx="10" fill="#fde8e5" stroke="#dc5a55" stroke-width="3"/>
+      <text x="53" y="101" text-anchor="middle" class="tiny">Task</text>
+      <text x="120" y="60" text-anchor="middle" class="tiny">State</text>
+      <text x="120" y="156" text-anchor="middle" class="tiny">Memory</text>
+      <text x="188" y="105" text-anchor="middle" class="tiny">Msg</text>
+      <text x="259" y="60" text-anchor="middle" class="tiny">State</text>
+      <text x="259" y="156" text-anchor="middle" class="tiny">Obs</text>
+      <text x="326" y="104" text-anchor="middle" class="tiny">Param</text>
+
+      <line x1="44" y1="209" x2="328" y2="209" stroke="#91acae" stroke-width="2"/>
+      <circle cx="58" cy="209" r="6" fill="#0f766e"/>
+      <circle cx="137" cy="209" r="6" fill="#0f766e"/>
+      <circle cx="216" cy="209" r="6" fill="#0f766e"/>
+      <circle cx="295" cy="209" r="6" fill="#0f766e"/>
+      <text x="58" y="237" text-anchor="middle" class="tiny">t-3</text>
+      <text x="137" y="237" text-anchor="middle" class="tiny">t-2</text>
+      <text x="216" y="237" text-anchor="middle" class="tiny">t-1</text>
+      <text x="295" y="237" text-anchor="middle" class="tiny">t</text>
+    </g>
+
+    <!-- candidate edge -->
+    <g transform="translate(35,570)">
+      <rect x="0" y="0" width="344" height="158" rx="19" fill="#fffaf0" stroke="#e0a740" stroke-width="2"/>
+      <text x="172" y="34" text-anchor="middle" class="label">Candidate Edge e_t</text>
+      <circle cx="83" cy="92" r="27" fill="#d9f0ed" stroke="#0f766e" stroke-width="3"/>
+      <rect x="236" y="65" width="58" height="54" rx="12" fill="#fde8e5" stroke="#dc5a55" stroke-width="3"/>
+      <path d="M112 92 H226" class="candidate" marker-end="url(#arrowNavy)"/>
+      <text x="83" y="97" text-anchor="middle" class="tiny">State</text>
+      <text x="265" y="98" text-anchor="middle" class="tiny">Tool</text>
+      <text x="172" y="139" text-anchor="middle" class="tiny">type + stage + content + time</text>
+    </g>
+  </g>
+
+  <path d="M663 585 H693" stroke="#17324d" stroke-width="5" marker-end="url(#arrowNavy)"/>
+
+  <!-- Module 2 -->
+  <g transform="translate(702,175)">
+    <rect class="panel" x="0" y="0" width="440" height="820" rx="28" fill="#eef4fb" stroke="#8eacd0"/>
+    <circle cx="45" cy="45" r="27" fill="#2563a6"/>
+    <text x="45" y="54" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="26" font-weight="700" fill="#fff">2</text>
+    <text x="82" y="43" class="moduleTitle">CDEA Detection</text>
+    <text x="82" y="70" class="moduleSub">Context-aware Dynamic Edge Anomaly Detection</text>
+    <line x1="25" y1="99" x2="415" y2="99" stroke="#b5c9e1" stroke-width="2"/>
+
+    <g transform="translate(24,125)">
+      <!-- history graph -->
+      <rect x="0" y="0" width="190" height="230" rx="18" fill="#fff" stroke="#9eb7d3" stroke-width="2"/>
+      <text x="95" y="29" text-anchor="middle" class="label">History Encoder</text>
+      <path d="M39 93 L87 63 L139 96 L89 145 L149 171" class="edgeThin"/>
+      <circle cx="39" cy="93" r="16" fill="#dceafb" stroke="#2563a6" stroke-width="2"/>
+      <circle cx="87" cy="63" r="16" fill="#d9f0ed" stroke="#0f766e" stroke-width="2"/>
+      <circle cx="139" cy="96" r="16" fill="#e4e6f7" stroke="#5865a8" stroke-width="2"/>
+      <circle cx="89" cy="145" r="16" fill="#fff0d6" stroke="#d97706" stroke-width="2"/>
+      <circle cx="149" cy="171" r="16" fill="#e7effa" stroke="#4e7fb9" stroke-width="2"/>
+      <rect x="31" y="192" width="128" height="25" rx="9" fill="#e6f0fa"/>
+      <text x="95" y="209" text-anchor="middle" class="tiny">Typed Temporal GNN</text>
+
+      <!-- edge query -->
+      <rect x="219" y="0" width="171" height="230" rx="18" fill="#fff" stroke="#dfac50" stroke-width="2"/>
+      <text x="304" y="29" text-anchor="middle" class="label">Candidate Query</text>
+      <circle cx="258" cy="81" r="20" fill="#d9f0ed" stroke="#0f766e" stroke-width="2"/>
+      <rect x="333" y="60" width="42" height="42" rx="9" fill="#fde8e5" stroke="#dc5a55" stroke-width="2"/>
+      <path d="M280 81 H324" class="candidate" marker-end="url(#arrowNavy)"/>
+      <rect x="238" y="134" width="134" height="30" rx="10" fill="#fff2d8"/>
+      <text x="305" y="154" text-anchor="middle" class="tiny">edge + context</text>
+      <rect x="238" y="176" width="134" height="30" rx="10" fill="#fff2d8"/>
+      <text x="305" y="196" text-anchor="middle" class="tiny">type + stage + time</text>
+
+      <!-- cross attention -->
+      <path d="M212 78 C189 60 182 54 153 53" stroke="#d97706" stroke-width="3" opacity="0.8" fill="none"/>
+      <path d="M214 99 C188 105 177 107 154 101" stroke="#d97706" stroke-width="3" opacity="0.8" fill="none"/>
+      <path d="M214 120 C188 143 175 154 159 169" stroke="#d97706" stroke-width="3" opacity="0.8" fill="none"/>
+      <text x="203" y="223" text-anchor="middle" class="tiny" fill="#a86400">candidate-to-history cross-attention</text>
+    </g>
+
+    <!-- score heads -->
+    <g transform="translate(35,393)">
+      <text x="185" y="0" text-anchor="middle" class="label">Multi-Head Feasibility Scores</text>
+      <text x="0" y="38" class="small">Structure</text>
+      <rect x="104" y="23" width="260" height="18" rx="9" fill="#dfe8ee"/>
+      <rect x="104" y="23" width="122" height="18" rx="9" fill="#4e7fb9"/>
+      <text x="0" y="77" class="small">Semantics</text>
+      <rect x="104" y="62" width="260" height="18" rx="9" fill="#dfe8ee"/>
+      <rect x="104" y="62" width="220" height="18" rx="9" fill="#dc5a55"/>
+      <text x="0" y="116" class="small">Consistency</text>
+      <rect x="104" y="101" width="260" height="18" rx="9" fill="#dfe8ee"/>
+      <rect x="104" y="101" width="198" height="18" rx="9" fill="#d97706"/>
+      <text x="0" y="155" class="small">Operation</text>
+      <rect x="104" y="140" width="260" height="18" rx="9" fill="#dfe8ee"/>
+      <rect x="104" y="140" width="234" height="18" rx="9" fill="#dc5a55"/>
+    </g>
+
+    <!-- decision -->
+    <g transform="translate(37,598)">
+      <path d="M183 0 L272 53 L183 106 L94 53 Z" fill="#fff" stroke="#486a8e" stroke-width="3"/>
+      <text x="183" y="48" text-anchor="middle" class="label">Calibrated</text>
+      <text x="183" y="69" text-anchor="middle" class="label">Decision</text>
+      <path d="M93 53 H17 V139" class="edgeTeal" marker-end="url(#arrowTeal)"/>
+      <path d="M273 53 H349 V139" class="edgeRed" marker-end="url(#arrowRed)"/>
+      <rect x="0" y="139" width="167" height="57" rx="14" fill="#e2f3ee" stroke="#0f766e" stroke-width="2"/>
+      <text x="83" y="164" text-anchor="middle" class="label">Normal</text>
+      <text x="83" y="184" text-anchor="middle" class="tiny">Commit Edge</text>
+      <rect x="199" y="139" width="167" height="57" rx="14" fill="#fce8e6" stroke="#dc5a55" stroke-width="2"/>
+      <text x="282" y="164" text-anchor="middle" class="label">Suspicious</text>
+      <text x="282" y="184" text-anchor="middle" class="tiny">Quarantine Edge</text>
+    </g>
+  </g>
+
+  <path d="M1147 585 H1177" stroke="#17324d" stroke-width="5" marker-end="url(#arrowNavy)"/>
+
+  <!-- Module 3 -->
+  <g transform="translate(1186,175)">
+    <rect class="panel" x="0" y="0" width="398" height="820" rx="28" fill="#fff7ec" stroke="#dfb46b"/>
+    <circle cx="45" cy="45" r="27" fill="#d97706"/>
+    <text x="45" y="54" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="26" font-weight="700" fill="#fff">3</text>
+    <text x="82" y="43" class="moduleTitle">LLM Proxy Attribution</text>
+    <text x="82" y="70" class="moduleSub">Suspicious Edge -&gt; Root Causes</text>
+    <line x1="25" y1="99" x2="373" y2="99" stroke="#ead0a7" stroke-width="2"/>
+
+    <g transform="translate(25,128)">
+      <rect x="0" y="0" width="348" height="348" rx="20" fill="#fff" stroke="#e2be7e" stroke-width="2"/>
+      <text x="174" y="29" text-anchor="middle" class="label">Backward Provenance Search</text>
+
+      <!-- sources -->
+      <rect x="19" y="58" width="96" height="62" rx="11" fill="#edf7f5" stroke="#0f766e" stroke-width="2"/>
+      <path d="M35 75 H74 M35 87 H99 M35 99 H88" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+      <text x="67" y="141" text-anchor="middle" class="tiny">Document Chunk</text>
+
+      <rect x="19" y="167" width="96" height="62" rx="11" fill="#e7effa" stroke="#4e7fb9" stroke-width="2"/>
+      <circle cx="44" cy="193" r="11" fill="#2563a6"/>
+      <path d="M63 183 H99 M63 195 H92 M36 215 H99" stroke="#4e7fb9" stroke-width="3" stroke-linecap="round"/>
+      <text x="67" y="250" text-anchor="middle" class="tiny">Tool Observation</text>
+
+      <ellipse cx="67" cy="284" rx="46" ry="13" fill="#fff0d6" stroke="#d97706" stroke-width="2"/>
+      <rect x="21" y="284" width="92" height="32" fill="#fff0d6" stroke="#d97706" stroke-width="2"/>
+      <ellipse cx="67" cy="316" rx="46" ry="13" fill="#ffe4ac" stroke="#d97706" stroke-width="2"/>
+      <text x="67" y="341" text-anchor="middle" class="tiny">Memory Entry</text>
+
+      <!-- provenance paths -->
+      <circle cx="166" cy="91" r="17" fill="#d9f0ed" stroke="#0f766e" stroke-width="2"/>
+      <circle cx="169" cy="198" r="17" fill="#dceafb" stroke="#2563a6" stroke-width="2"/>
+      <circle cx="171" cy="294" r="17" fill="#fff0d6" stroke="#d97706" stroke-width="2"/>
+      <circle cx="235" cy="188" r="20" fill="#e4e6f7" stroke="#5865a8" stroke-width="2"/>
+      <rect x="287" y="160" width="45" height="56" rx="10" fill="#fde8e5" stroke="#dc5a55" stroke-width="3"/>
+      <path d="M116 89 H145 M116 198 H148 M114 294 H150" class="edgeThin"/>
+      <path d="M184 91 L220 170 M186 198 H213 M188 294 L223 207" class="edgeThin"/>
+      <path d="M257 188 H279" class="edgeRed" marker-end="url(#arrowRed)"/>
+      <path d="M281 153 C250 122 206 93 119 89" stroke="#dc5a55" stroke-width="3" stroke-dasharray="7 5" fill="none" marker-end="url(#arrowRed)"/>
+      <path d="M281 185 C241 190 192 197 119 198" stroke="#dc5a55" stroke-width="3" stroke-dasharray="7 5" fill="none" marker-end="url(#arrowRed)"/>
+      <path d="M281 218 C250 246 205 283 117 294" stroke="#dc5a55" stroke-width="3" stroke-dasharray="7 5" fill="none" marker-end="url(#arrowRed)"/>
+      <text x="309" y="181" text-anchor="middle" class="tiny">risk</text>
+      <text x="309" y="199" text-anchor="middle" class="tiny">edge</text>
+    </g>
+
+    <g transform="translate(31,508)">
+      <rect x="0" y="0" width="336" height="44" rx="12" fill="#fff" stroke="#dfb46b" stroke-width="2"/>
+      <circle cx="22" cy="22" r="9" fill="#0f766e"/>
+      <text x="43" y="28" class="small">Path Evidence</text>
+      <rect x="0" y="57" width="336" height="44" rx="12" fill="#fff" stroke="#dfb46b" stroke-width="2"/>
+      <circle cx="22" cy="79" r="9" fill="#2563a6"/>
+      <text x="43" y="85" class="small">Semantic Alignment</text>
+      <rect x="0" y="114" width="336" height="44" rx="12" fill="#fff" stroke="#dfb46b" stroke-width="2"/>
+      <circle cx="22" cy="136" r="9" fill="#d97706"/>
+      <text x="43" y="142" class="small">Counterfactual Check</text>
+      <path d="M168 166 V192" stroke="#17324d" stroke-width="4" marker-end="url(#arrowNavy)"/>
+      <rect x="38" y="199" width="260" height="64" rx="17" fill="#fff0d6" stroke="#d97706" stroke-width="3"/>
+      <text x="168" y="228" text-anchor="middle" class="label">Root-Cause Set R_t</text>
+      <text x="168" y="249" text-anchor="middle" class="tiny">ranked sources + evidence subgraph</text>
+    </g>
+  </g>
+
+  <path d="M1589 585 H1619" stroke="#17324d" stroke-width="5" marker-end="url(#arrowNavy)"/>
+
+  <!-- Module 4 -->
+  <g transform="translate(1628,175)">
+    <rect class="panel" x="0" y="0" width="392" height="820" rx="28" fill="#eef8f1" stroke="#8cbe99"/>
+    <circle cx="45" cy="45" r="27" fill="#23864c"/>
+    <text x="45" y="54" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="26" font-weight="700" fill="#fff">4</text>
+    <text x="82" y="43" class="moduleTitle">Surgical Recovery</text>
+    <text x="82" y="70" class="moduleSub">Minimal Repair and Local Replay</text>
+    <line x1="25" y1="99" x2="367" y2="99" stroke="#b4d5bd" stroke-width="2"/>
+
+    <g transform="translate(28,128)">
+      <rect x="0" y="0" width="336" height="268" rx="20" fill="#fff" stroke="#a5cbae" stroke-width="2"/>
+      <text x="168" y="29" text-anchor="middle" class="label">Path-Conditioned Repair</text>
+      <!-- benign branches -->
+      <circle cx="51" cy="134" r="20" fill="#d9f0ed" stroke="#0f766e" stroke-width="3"/>
+      <circle cx="128" cy="82" r="20" fill="#d9f0ed" stroke="#0f766e" stroke-width="3"/>
+      <circle cx="128" cy="188" r="20" fill="#d9f0ed" stroke="#0f766e" stroke-width="3"/>
+      <circle cx="215" cy="65" r="20" fill="#d9f0ed" stroke="#0f766e" stroke-width="3"/>
+      <circle cx="215" cy="205" r="20" fill="#d9f0ed" stroke="#0f766e" stroke-width="3"/>
+      <circle cx="293" cy="134" r="22" fill="#dff4e7" stroke="#23864c" stroke-width="3"/>
+      <path d="M72 127 L108 93 M72 142 L108 178 M148 82 H195 M148 188 L195 201 M235 72 L275 120 M235 197 L275 149" class="edgeTeal"/>
+      <!-- contaminated path -->
+      <circle cx="128" cy="135" r="18" fill="#fde8e5" stroke="#dc5a55" stroke-width="3"/>
+      <circle cx="213" cy="135" r="18" fill="#fde8e5" stroke="#dc5a55" stroke-width="3"/>
+      <path d="M72 134 H108 M146 135 H193 M231 135 H269" class="edgeRed"/>
+      <!-- scalpel cut -->
+      <g transform="translate(163,108) rotate(-34)">
+        <rect x="0" y="0" width="76" height="15" rx="7" fill="#17324d"/>
+        <path d="M75 1 L112 7.5 L75 14 Z" fill="#c7d4da" stroke="#607d8b" stroke-width="1"/>
+      </g>
+      <path d="M179 116 L191 154 M191 116 L179 154" stroke="#fff" stroke-width="5"/>
+      <text x="168" y="247" text-anchor="middle" class="tiny">remove red path, preserve healthy branches</text>
+    </g>
+
+    <g transform="translate(27,422)">
+      <rect x="0" y="0" width="160" height="55" rx="14" fill="#fff" stroke="#94c5a0" stroke-width="2"/>
+      <circle cx="25" cy="27" r="11" fill="#0f766e"/>
+      <text x="46" y="33" class="small">Sanitize Chunk</text>
+      <rect x="178" y="0" width="160" height="55" rx="14" fill="#fff" stroke="#94c5a0" stroke-width="2"/>
+      <circle cx="203" cy="27" r="11" fill="#d97706"/>
+      <text x="224" y="33" class="small">Quarantine Memory</text>
+
+      <rect x="0" y="70" width="160" height="55" rx="14" fill="#fff" stroke="#94c5a0" stroke-width="2"/>
+      <circle cx="25" cy="97" r="11" fill="#2563a6"/>
+      <text x="46" y="103" class="small">Re-invoke Tool</text>
+      <rect x="178" y="70" width="160" height="55" rx="14" fill="#fff" stroke="#94c5a0" stroke-width="2"/>
+      <circle cx="203" cy="97" r="11" fill="#5865a8"/>
+      <text x="224" y="103" class="small">Rewind Checkpoint</text>
+
+      <rect x="72" y="141" width="194" height="55" rx="14" fill="#fff" stroke="#94c5a0" stroke-width="2"/>
+      <path d="M99 169 C99 154 121 154 121 169 C121 184 99 184 99 169" fill="none" stroke="#23864c" stroke-width="3" marker-end="url(#arrowTeal)"/>
+      <text x="135" y="175" class="small">Local Replay</text>
+    </g>
+
+    <g transform="translate(32,650)">
+      <rect x="0" y="0" width="328" height="109" rx="22" fill="#e1f3e7" stroke="#23864c" stroke-width="3"/>
+      <path d="M48 25 L76 36 V62 C76 80 63 91 48 98 C33 91 20 80 20 62 V36 Z" fill="#23864c"/>
+      <path d="M34 58 L45 69 L63 47" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="198" y="48" text-anchor="middle" class="label">Safe Recovered Trace</text>
+      <text x="198" y="73" text-anchor="middle" class="small">verified workflow resumes</text>
+    </g>
+  </g>
+
+  <!-- Bottom ribbon -->
+  <g transform="translate(339,1042)">
+    <rect x="0" y="0" width="1370" height="72" rx="36" fill="#102a43"/>
+    <circle cx="177" cy="36" r="18" fill="#0f766e"/>
+    <circle cx="516" cy="36" r="18" fill="#2563a6"/>
+    <circle cx="855" cy="36" r="18" fill="#d97706"/>
+    <circle cx="1194" cy="36" r="18" fill="#23864c"/>
+    <text x="177" y="44" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="22" font-weight="700" fill="#fff">Represent</text>
+    <text x="516" y="44" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="22" font-weight="700" fill="#fff">Detect</text>
+    <text x="855" y="44" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="22" font-weight="700" fill="#fff">Attribute</text>
+    <text x="1194" y="44" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="22" font-weight="700" fill="#fff">Recover</text>
+    <path d="M292 36 H401" stroke="#b8c8d1" stroke-width="4" marker-end="url(#arrowNavy)"/>
+    <path d="M631 36 H740" stroke="#b8c8d1" stroke-width="4" marker-end="url(#arrowNavy)"/>
+    <path d="M970 36 H1079" stroke="#b8c8d1" stroke-width="4" marker-end="url(#arrowNavy)"/>
+  </g>
+</svg>
