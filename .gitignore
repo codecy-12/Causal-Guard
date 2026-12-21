@@ -24,6 +24,4 @@ logs/
 *.tar
 *.tar.gz
 
-baseline/*/
-!baseline/README.md
 

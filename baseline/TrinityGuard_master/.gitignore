@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+.venv-external-baselines/
+venv/
+env/
+
+# Local dependency/tool state
+uv.lock
+.ruff_cache/
+.mypy_cache/
+.cache/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Secrets - NEVER commit these
+.env
+config/mas_llm_config.yaml
+config/monitor_llm_config.yaml
+
+# Logs and results
+logs/
+benchmarks/runs/*
+!benchmarks/runs/.gitkeep
+
+# Local a3s-code runtime state
+.a3s/
+.a3s-code/
+memory/
+sessions/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+.omx/
+OpenRT/
+
+# Local assistant / publication-only development artifacts
+CLAUDE.md
+cycle_evaluations/
+docs/superpowers/
+docs/reference/old_*
+docs/plans/
+docs/reports/
+docs/private/

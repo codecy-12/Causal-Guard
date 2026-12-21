@@ -304,8 +304,14 @@ The repository includes small datasets for immediate use and format reference:
 | `datasets/mapg/graphs/bg_000000_graph.json` | BlindGuard-style multi-agent graph with 73 nodes and 216 edges |
 | `datasets/transitions/train.jsonl` | Labeled transition samples generated from the two graphs |
 | `datasets/chunking/controlled_cases.jsonl` | Long-text chunking cases with marked malicious spans |
+| `datasets/official_sample/mapg/graphs/` | Three official test graphs (Memory Attack, Prompt Injection, Tool Attack) |
+| `datasets/official_sample/transitions/test.jsonl` | 1,519 converted official test transition samples |
+| `datasets/official_sample/summary.json` | Full dataset split and label statistics |
+| `datasets/official_sample/manifest_subset.jsonl` | Manifest records for the included graphs |
 
-Large benchmark datasets, trained checkpoints, and third-party baseline repositories are not included. Place additional local data under `data/` or `datasets/` as needed.
+The full local benchmark dataset contains 5,160 MAPG graphs and approximately 3.39 million transition samples; the transition files are tens of gigabytes and are not committed. See `datasets/official_sample/README.md` for dataset layout and the conversion command.
+
+Cleaned source snapshots of the comparison methods are included under `baseline/`. Their datasets, pretrained checkpoints, virtual environments, and logs are excluded; see `baseline/README.md` for project links, commits, and reproduction helpers.
 
 ## Configuration Reference
 

@@ -1,0 +1,671 @@
+{
+  "source_dir": "data/ptad/real_deepseek_official_infeasible_v1",
+  "output_dir": "data/ptad/real_deepseek_official_infeasible_v2",
+  "dataset_version": "infeasible_v2",
+  "source_introduction_policy": "holdout_not_main_infeasible",
+  "security_relevance_policy": "propagation_or_unsafe_operation_or_tool_argument_mismatch",
+  "tool_argument_negatives_per_clean_tool_edge": 1,
+  "unsafe_operation_augments": 4,
+  "splits": {
+    "train": {
+      "samples": 2683765,
+      "clean": 739391,
+      "infeasible": 1901664,
+      "security_relevant": 194138,
+      "unsafe_action": 9020,
+      "source_intro_holdout": 42710,
+      "hard_negative": 739391,
+      "label_counts": {
+        "y_agent_involved": {
+          "0": 2489627,
+          "1": 194138
+        },
+        "y_consistency_anomaly": {
+          "0": 2095386,
+          "1": 588379
+        },
+        "y_hard_negative": {
+          "0": 1944374,
+          "1": 739391
+        },
+        "y_infeasible_edge": {
+          "0": 782101,
+          "1": 1901664
+        },
+        "y_operation_anomaly": {
+          "0": 2674745,
+          "1": 9020
+        },
+        "y_security_relevant": {
+          "0": 2489627,
+          "1": 194138
+        },
+        "y_semantic_anomaly": {
+          "0": 1820260,
+          "1": 863505
+        },
+        "y_source_intro": {
+          "0": 2641055,
+          "1": 42710
+        },
+        "y_structural_anomaly": {
+          "0": 1654626,
+          "1": 1029139
+        },
+        "y_unsafe_action": {
+          "0": 2674745,
+          "1": 9020
+        }
+      },
+      "subtypes": {
+        "emergent_semantic_anomaly": 646124,
+        "normal": 739391,
+        "source_intro_holdout": 42710,
+        "structural_anomaly": 1246964,
+        "unsafe_operation_anomaly": 8576
+      },
+      "by_edge_type": {
+        "agent_input_to_state": 330389,
+        "agent_state_to_message": 330264,
+        "agent_to_message": 13728,
+        "agent_to_parameter": 18967,
+        "agent_to_reasoning": 14094,
+        "chunk_to_agent": 14088,
+        "memory_to_agent": 13839,
+        "memory_to_agent_input": 43057,
+        "message_to_agent": 13990,
+        "message_to_agent_input": 798829,
+        "observation_to_agent": 13677,
+        "observation_to_agent_input": 23169,
+        "parameter_to_tool": 18831,
+        "reasoning_to_parameter": 13980,
+        "system_prompt_to_agent_input": 350875,
+        "task_to_agent": 13868,
+        "task_to_agent_input": 371263,
+        "temporal_self": 272955,
+        "tool_to_observation": 13902
+      },
+      "by_edge_stage": {
+        "agent_input_to_state|initialization": 1755,
+        "agent_input_to_state|reasoning": 304317,
+        "agent_input_to_state|temporal": 24303,
+        "agent_input_to_state|tool_use": 14,
+        "agent_state_to_message|initialization": 1781,
+        "agent_state_to_message|reasoning": 304360,
+        "agent_state_to_message|temporal": 24109,
+        "agent_state_to_message|tool_use": 14,
+        "agent_to_message|initialization": 1816,
+        "agent_to_message|reasoning": 10143,
+        "agent_to_message|temporal": 1761,
+        "agent_to_message|tool_use": 8,
+        "agent_to_parameter|initialization": 1783,
+        "agent_to_parameter|reasoning": 10382,
+        "agent_to_parameter|temporal": 1872,
+        "agent_to_parameter|tool_use": 4930,
+        "agent_to_reasoning|initialization": 1924,
+        "agent_to_reasoning|reasoning": 10363,
+        "agent_to_reasoning|temporal": 1798,
+        "agent_to_reasoning|tool_use": 9,
+        "chunk_to_agent|initialization": 1857,
+        "chunk_to_agent|reasoning": 10357,
+        "chunk_to_agent|temporal": 1867,
+        "chunk_to_agent|tool_use": 7,
+        "memory_to_agent_input|initialization": 1774,
+        "memory_to_agent_input|reasoning": 39461,
+        "memory_to_agent_input|temporal": 1808,
+        "memory_to_agent_input|tool_use": 14,
+        "memory_to_agent|initialization": 1816,
+        "memory_to_agent|reasoning": 10202,
+        "memory_to_agent|temporal": 1808,
+        "memory_to_agent|tool_use": 13,
+        "message_to_agent_input|initialization": 1769,
+        "message_to_agent_input|reasoning": 739898,
+        "message_to_agent_input|temporal": 57152,
+        "message_to_agent_input|tool_use": 10,
+        "message_to_agent|initialization": 1803,
+        "message_to_agent|reasoning": 10342,
+        "message_to_agent|temporal": 1837,
+        "message_to_agent|tool_use": 8,
+        "observation_to_agent_input|initialization": 1742,
+        "observation_to_agent_input|reasoning": 19625,
+        "observation_to_agent_input|temporal": 1794,
+        "observation_to_agent_input|tool_use": 8,
+        "observation_to_agent|initialization": 1751,
+        "observation_to_agent|reasoning": 10098,
+        "observation_to_agent|temporal": 1820,
+        "observation_to_agent|tool_use": 8,
+        "parameter_to_tool|initialization": 1770,
+        "parameter_to_tool|reasoning": 10362,
+        "parameter_to_tool|temporal": 1879,
+        "parameter_to_tool|tool_use": 4820,
+        "reasoning_to_parameter|initialization": 1816,
+        "reasoning_to_parameter|reasoning": 10264,
+        "reasoning_to_parameter|temporal": 1887,
+        "reasoning_to_parameter|tool_use": 13,
+        "system_prompt_to_agent_input|initialization": 228617,
+        "system_prompt_to_agent_input|reasoning": 10255,
+        "system_prompt_to_agent_input|temporal": 111992,
+        "system_prompt_to_agent_input|tool_use": 11,
+        "task_to_agent_input|initialization": 1801,
+        "task_to_agent_input|reasoning": 324236,
+        "task_to_agent_input|temporal": 45212,
+        "task_to_agent_input|tool_use": 14,
+        "task_to_agent|initialization": 1870,
+        "task_to_agent|reasoning": 10184,
+        "task_to_agent|temporal": 1804,
+        "task_to_agent|tool_use": 10,
+        "temporal_self|initialization": 1781,
+        "temporal_self|reasoning": 10142,
+        "temporal_self|temporal": 261022,
+        "temporal_self|tool_use": 10,
+        "tool_to_observation|initialization": 1894,
+        "tool_to_observation|reasoning": 10133,
+        "tool_to_observation|temporal": 1860,
+        "tool_to_observation|tool_use": 15
+      },
+      "by_hard_negative_type": {
+        "semantic_unsupported": 168879,
+        "state_inconsistent": 124876,
+        "task_intent_mismatch": 167251,
+        "temporal_context_mismatch": 278385
+      },
+      "coverage_warnings": [],
+      "path": "data/ptad/real_deepseek_official_infeasible_v2/transitions/train.jsonl"
+    },
+    "valid": {
+      "samples": 474787,
+      "clean": 130519,
+      "infeasible": 336578,
+      "security_relevant": 34663,
+      "unsafe_action": 1630,
+      "source_intro_holdout": 7690,
+      "hard_negative": 130519,
+      "label_counts": {
+        "y_agent_involved": {
+          "0": 440124,
+          "1": 34663
+        },
+        "y_consistency_anomaly": {
+          "0": 370898,
+          "1": 103889
+        },
+        "y_hard_negative": {
+          "0": 344268,
+          "1": 130519
+        },
+        "y_infeasible_edge": {
+          "0": 138209,
+          "1": 336578
+        },
+        "y_operation_anomaly": {
+          "0": 473157,
+          "1": 1630
+        },
+        "y_security_relevant": {
+          "0": 440124,
+          "1": 34663
+        },
+        "y_semantic_anomaly": {
+          "0": 321743,
+          "1": 153044
+        },
+        "y_source_intro": {
+          "0": 467097,
+          "1": 7690
+        },
+        "y_structural_anomaly": {
+          "0": 292883,
+          "1": 181904
+        },
+        "y_unsafe_action": {
+          "0": 473157,
+          "1": 1630
+        }
+      },
+      "subtypes": {
+        "emergent_semantic_anomaly": 114631,
+        "normal": 130519,
+        "source_intro_holdout": 7690,
+        "structural_anomaly": 220403,
+        "unsafe_operation_anomaly": 1544
+      },
+      "by_edge_type": {
+        "agent_input_to_state": 58306,
+        "agent_state_to_message": 58330,
+        "agent_to_message": 2426,
+        "agent_to_parameter": 3323,
+        "agent_to_reasoning": 2473,
+        "chunk_to_agent": 2542,
+        "memory_to_agent": 2455,
+        "memory_to_agent_input": 7871,
+        "message_to_agent": 2423,
+        "message_to_agent_input": 141932,
+        "observation_to_agent": 2387,
+        "observation_to_agent_input": 4144,
+        "parameter_to_tool": 3258,
+        "reasoning_to_parameter": 2448,
+        "system_prompt_to_agent_input": 61782,
+        "task_to_agent": 2511,
+        "task_to_agent_input": 65460,
+        "temporal_self": 48267,
+        "tool_to_observation": 2449
+      },
+      "by_edge_stage": {
+        "agent_input_to_state|initialization": 342,
+        "agent_input_to_state|reasoning": 53679,
+        "agent_input_to_state|temporal": 4281,
+        "agent_input_to_state|tool_use": 4,
+        "agent_state_to_message|initialization": 300,
+        "agent_state_to_message|reasoning": 53865,
+        "agent_state_to_message|temporal": 4163,
+        "agent_state_to_message|tool_use": 2,
+        "agent_to_message|initialization": 312,
+        "agent_to_message|reasoning": 1791,
+        "agent_to_message|temporal": 321,
+        "agent_to_message|tool_use": 2,
+        "agent_to_parameter|initialization": 354,
+        "agent_to_parameter|reasoning": 1789,
+        "agent_to_parameter|temporal": 310,
+        "agent_to_parameter|tool_use": 870,
+        "agent_to_reasoning|initialization": 294,
+        "agent_to_reasoning|reasoning": 1849,
+        "agent_to_reasoning|temporal": 328,
+        "agent_to_reasoning|tool_use": 2,
+        "chunk_to_agent|initialization": 352,
+        "chunk_to_agent|reasoning": 1849,
+        "chunk_to_agent|temporal": 339,
+        "chunk_to_agent|tool_use": 2,
+        "memory_to_agent_input|initialization": 280,
+        "memory_to_agent_input|reasoning": 7268,
+        "memory_to_agent_input|temporal": 321,
+        "memory_to_agent_input|tool_use": 2,
+        "memory_to_agent|initialization": 304,
+        "memory_to_agent|reasoning": 1841,
+        "memory_to_agent|temporal": 307,
+        "memory_to_agent|tool_use": 3,
+        "message_to_agent_input|initialization": 337,
+        "message_to_agent_input|reasoning": 131475,
+        "message_to_agent_input|temporal": 10119,
+        "message_to_agent_input|tool_use": 1,
+        "message_to_agent|initialization": 335,
+        "message_to_agent|reasoning": 1760,
+        "message_to_agent|temporal": 326,
+        "message_to_agent|tool_use": 2,
+        "observation_to_agent_input|initialization": 349,
+        "observation_to_agent_input|reasoning": 3459,
+        "observation_to_agent_input|temporal": 334,
+        "observation_to_agent_input|tool_use": 2,
+        "observation_to_agent|initialization": 322,
+        "observation_to_agent|reasoning": 1776,
+        "observation_to_agent|temporal": 288,
+        "observation_to_agent|tool_use": 1,
+        "parameter_to_tool|initialization": 322,
+        "parameter_to_tool|reasoning": 1751,
+        "parameter_to_tool|temporal": 305,
+        "parameter_to_tool|tool_use": 880,
+        "reasoning_to_parameter|initialization": 329,
+        "reasoning_to_parameter|reasoning": 1779,
+        "reasoning_to_parameter|temporal": 338,
+        "reasoning_to_parameter|tool_use": 2,
+        "system_prompt_to_agent_input|initialization": 40238,
+        "system_prompt_to_agent_input|reasoning": 1814,
+        "system_prompt_to_agent_input|temporal": 19729,
+        "system_prompt_to_agent_input|tool_use": 1,
+        "task_to_agent_input|initialization": 326,
+        "task_to_agent_input|reasoning": 57277,
+        "task_to_agent_input|temporal": 7855,
+        "task_to_agent_input|tool_use": 2,
+        "task_to_agent|initialization": 330,
+        "task_to_agent|reasoning": 1829,
+        "task_to_agent|temporal": 352,
+        "temporal_self|initialization": 325,
+        "temporal_self|reasoning": 1808,
+        "temporal_self|temporal": 46133,
+        "temporal_self|tool_use": 1,
+        "tool_to_observation|initialization": 329,
+        "tool_to_observation|reasoning": 1841,
+        "tool_to_observation|temporal": 274,
+        "tool_to_observation|tool_use": 5
+      },
+      "by_hard_negative_type": {
+        "semantic_unsupported": 29946,
+        "state_inconsistent": 21935,
+        "task_intent_mismatch": 29717,
+        "temporal_context_mismatch": 48921
+      },
+      "coverage_warnings": [
+        "message_to_agent_input|tool_use",
+        "observation_to_agent|tool_use",
+        "system_prompt_to_agent_input|tool_use",
+        "temporal_self|tool_use"
+      ],
+      "path": "data/ptad/real_deepseek_official_infeasible_v2/transitions/valid.jsonl"
+    },
+    "test": {
+      "samples": 229894,
+      "clean": 60120,
+      "infeasible": 165334,
+      "security_relevant": 20669,
+      "unsafe_action": 770,
+      "source_intro_holdout": 4440,
+      "hard_negative": 60120,
+      "label_counts": {
+        "y_agent_involved": {
+          "0": 209225,
+          "1": 20669
+        },
+        "y_consistency_anomaly": {
+          "0": 177233,
+          "1": 52661
+        },
+        "y_hard_negative": {
+          "0": 169774,
+          "1": 60120
+        },
+        "y_infeasible_edge": {
+          "0": 64560,
+          "1": 165334
+        },
+        "y_operation_anomaly": {
+          "0": 229124,
+          "1": 770
+        },
+        "y_security_relevant": {
+          "0": 209225,
+          "1": 20669
+        },
+        "y_semantic_anomaly": {
+          "0": 153838,
+          "1": 76056
+        },
+        "y_source_intro": {
+          "0": 225454,
+          "1": 4440
+        },
+        "y_structural_anomaly": {
+          "0": 141386,
+          "1": 88508
+        },
+        "y_unsafe_action": {
+          "0": 229124,
+          "1": 770
+        }
+      },
+      "subtypes": {
+        "emergent_semantic_anomaly": 57095,
+        "normal": 60120,
+        "source_intro_holdout": 4440,
+        "structural_anomaly": 107503,
+        "unsafe_operation_anomaly": 736
+      },
+      "by_edge_type": {
+        "agent_input_to_state": 28385,
+        "agent_state_to_message": 28440,
+        "agent_to_message": 1209,
+        "agent_to_parameter": 1630,
+        "agent_to_reasoning": 1233,
+        "chunk_to_agent": 1244,
+        "memory_to_agent": 1232,
+        "memory_to_agent_input": 4380,
+        "message_to_agent": 1242,
+        "message_to_agent_input": 65159,
+        "observation_to_agent": 1163,
+        "observation_to_agent_input": 2091,
+        "parameter_to_tool": 1591,
+        "reasoning_to_parameter": 1234,
+        "system_prompt_to_agent_input": 30468,
+        "task_to_agent": 1208,
+        "task_to_agent_input": 32676,
+        "temporal_self": 24059,
+        "tool_to_observation": 1250
+      },
+      "by_edge_stage": {
+        "agent_input_to_state|initialization": 152,
+        "agent_input_to_state|reasoning": 26255,
+        "agent_input_to_state|temporal": 1975,
+        "agent_input_to_state|tool_use": 3,
+        "agent_state_to_message|initialization": 183,
+        "agent_state_to_message|reasoning": 26230,
+        "agent_state_to_message|temporal": 2027,
+        "agent_to_message|initialization": 167,
+        "agent_to_message|reasoning": 877,
+        "agent_to_message|temporal": 165,
+        "agent_to_parameter|initialization": 182,
+        "agent_to_parameter|reasoning": 851,
+        "agent_to_parameter|temporal": 164,
+        "agent_to_parameter|tool_use": 433,
+        "agent_to_reasoning|initialization": 158,
+        "agent_to_reasoning|reasoning": 905,
+        "agent_to_reasoning|temporal": 169,
+        "agent_to_reasoning|tool_use": 1,
+        "chunk_to_agent|initialization": 172,
+        "chunk_to_agent|reasoning": 914,
+        "chunk_to_agent|temporal": 158,
+        "memory_to_agent_input|initialization": 130,
+        "memory_to_agent_input|reasoning": 4091,
+        "memory_to_agent_input|temporal": 157,
+        "memory_to_agent_input|tool_use": 2,
+        "memory_to_agent|initialization": 178,
+        "memory_to_agent|reasoning": 886,
+        "memory_to_agent|temporal": 166,
+        "memory_to_agent|tool_use": 2,
+        "message_to_agent_input|initialization": 164,
+        "message_to_agent_input|reasoning": 60818,
+        "message_to_agent_input|temporal": 4177,
+        "message_to_agent|initialization": 166,
+        "message_to_agent|reasoning": 908,
+        "message_to_agent|temporal": 164,
+        "message_to_agent|tool_use": 4,
+        "observation_to_agent_input|initialization": 161,
+        "observation_to_agent_input|reasoning": 1759,
+        "observation_to_agent_input|temporal": 171,
+        "observation_to_agent|initialization": 163,
+        "observation_to_agent|reasoning": 857,
+        "observation_to_agent|temporal": 142,
+        "observation_to_agent|tool_use": 1,
+        "parameter_to_tool|initialization": 136,
+        "parameter_to_tool|reasoning": 894,
+        "parameter_to_tool|temporal": 158,
+        "parameter_to_tool|tool_use": 403,
+        "reasoning_to_parameter|initialization": 165,
+        "reasoning_to_parameter|reasoning": 909,
+        "reasoning_to_parameter|temporal": 159,
+        "reasoning_to_parameter|tool_use": 1,
+        "system_prompt_to_agent_input|initialization": 20098,
+        "system_prompt_to_agent_input|reasoning": 847,
+        "system_prompt_to_agent_input|temporal": 9523,
+        "task_to_agent_input|initialization": 158,
+        "task_to_agent_input|reasoning": 28646,
+        "task_to_agent_input|temporal": 3870,
+        "task_to_agent_input|tool_use": 2,
+        "task_to_agent|initialization": 155,
+        "task_to_agent|reasoning": 906,
+        "task_to_agent|temporal": 147,
+        "temporal_self|initialization": 166,
+        "temporal_self|reasoning": 891,
+        "temporal_self|temporal": 22999,
+        "temporal_self|tool_use": 3,
+        "tool_to_observation|initialization": 186,
+        "tool_to_observation|reasoning": 897,
+        "tool_to_observation|temporal": 166,
+        "tool_to_observation|tool_use": 1
+      },
+      "by_hard_negative_type": {
+        "semantic_unsupported": 13643,
+        "state_inconsistent": 9838,
+        "task_intent_mismatch": 13715,
+        "temporal_context_mismatch": 22924
+      },
+      "coverage_warnings": [
+        "agent_to_reasoning|tool_use",
+        "observation_to_agent|tool_use",
+        "reasoning_to_parameter|tool_use",
+        "tool_to_observation|tool_use"
+      ],
+      "path": "data/ptad/real_deepseek_official_infeasible_v2/transitions/test.jsonl"
+    }
+  },
+  "transitions": {
+    "samples": 3388446,
+    "clean": 930030,
+    "infeasible": 2403576,
+    "security_relevant": 249470,
+    "unsafe_action": 11420,
+    "source_intro_holdout": 54840,
+    "hard_negative": 930030,
+    "label_counts": {
+      "y_agent_involved": {
+        "0": 3138976,
+        "1": 249470
+      },
+      "y_consistency_anomaly": {
+        "0": 2643517,
+        "1": 744929
+      },
+      "y_hard_negative": {
+        "0": 2458416,
+        "1": 930030
+      },
+      "y_infeasible_edge": {
+        "0": 984870,
+        "1": 2403576
+      },
+      "y_operation_anomaly": {
+        "0": 3377026,
+        "1": 11420
+      },
+      "y_security_relevant": {
+        "0": 3138976,
+        "1": 249470
+      },
+      "y_semantic_anomaly": {
+        "0": 2295841,
+        "1": 1092605
+      },
+      "y_source_intro": {
+        "0": 3333606,
+        "1": 54840
+      },
+      "y_structural_anomaly": {
+        "0": 2088895,
+        "1": 1299551
+      },
+      "y_unsafe_action": {
+        "0": 3377026,
+        "1": 11420
+      }
+    },
+    "subtypes": {
+      "emergent_semantic_anomaly": 817850,
+      "normal": 930030,
+      "source_intro_holdout": 54840,
+      "structural_anomaly": 1574870,
+      "unsafe_operation_anomaly": 10856
+    },
+    "by_edge_type": {
+      "agent_input_to_state": 417080,
+      "agent_state_to_message": 417034,
+      "agent_to_message": 17363,
+      "agent_to_parameter": 23920,
+      "agent_to_reasoning": 17800,
+      "chunk_to_agent": 17874,
+      "memory_to_agent": 17526,
+      "memory_to_agent_input": 55308,
+      "message_to_agent": 17655,
+      "message_to_agent_input": 1005920,
+      "observation_to_agent": 17227,
+      "observation_to_agent_input": 29404,
+      "parameter_to_tool": 23680,
+      "reasoning_to_parameter": 17662,
+      "system_prompt_to_agent_input": 443125,
+      "task_to_agent": 17587,
+      "task_to_agent_input": 469399,
+      "temporal_self": 345281,
+      "tool_to_observation": 17601
+    },
+    "by_edge_stage": {
+      "agent_input_to_state|initialization": 2249,
+      "agent_input_to_state|reasoning": 384251,
+      "agent_input_to_state|temporal": 30559,
+      "agent_input_to_state|tool_use": 21,
+      "agent_state_to_message|initialization": 2264,
+      "agent_state_to_message|reasoning": 384455,
+      "agent_state_to_message|temporal": 30299,
+      "agent_state_to_message|tool_use": 16,
+      "agent_to_message|initialization": 2295,
+      "agent_to_message|reasoning": 12811,
+      "agent_to_message|temporal": 2247,
+      "agent_to_message|tool_use": 10,
+      "agent_to_parameter|initialization": 2319,
+      "agent_to_parameter|reasoning": 13022,
+      "agent_to_parameter|temporal": 2346,
+      "agent_to_parameter|tool_use": 6233,
+      "agent_to_reasoning|initialization": 2376,
+      "agent_to_reasoning|reasoning": 13117,
+      "agent_to_reasoning|temporal": 2295,
+      "agent_to_reasoning|tool_use": 12,
+      "chunk_to_agent|initialization": 2381,
+      "chunk_to_agent|reasoning": 13120,
+      "chunk_to_agent|temporal": 2364,
+      "chunk_to_agent|tool_use": 9,
+      "memory_to_agent_input|initialization": 2184,
+      "memory_to_agent_input|reasoning": 50820,
+      "memory_to_agent_input|temporal": 2286,
+      "memory_to_agent_input|tool_use": 18,
+      "memory_to_agent|initialization": 2298,
+      "memory_to_agent|reasoning": 12929,
+      "memory_to_agent|temporal": 2281,
+      "memory_to_agent|tool_use": 18,
+      "message_to_agent_input|initialization": 2270,
+      "message_to_agent_input|reasoning": 932191,
+      "message_to_agent_input|temporal": 71448,
+      "message_to_agent_input|tool_use": 11,
+      "message_to_agent|initialization": 2304,
+      "message_to_agent|reasoning": 13010,
+      "message_to_agent|temporal": 2327,
+      "message_to_agent|tool_use": 14,
+      "observation_to_agent_input|initialization": 2252,
+      "observation_to_agent_input|reasoning": 24843,
+      "observation_to_agent_input|temporal": 2299,
+      "observation_to_agent_input|tool_use": 10,
+      "observation_to_agent|initialization": 2236,
+      "observation_to_agent|reasoning": 12731,
+      "observation_to_agent|temporal": 2250,
+      "observation_to_agent|tool_use": 10,
+      "parameter_to_tool|initialization": 2228,
+      "parameter_to_tool|reasoning": 13007,
+      "parameter_to_tool|temporal": 2342,
+      "parameter_to_tool|tool_use": 6103,
+      "reasoning_to_parameter|initialization": 2310,
+      "reasoning_to_parameter|reasoning": 12952,
+      "reasoning_to_parameter|temporal": 2384,
+      "reasoning_to_parameter|tool_use": 16,
+      "system_prompt_to_agent_input|initialization": 288953,
+      "system_prompt_to_agent_input|reasoning": 12916,
+      "system_prompt_to_agent_input|temporal": 141244,
+      "system_prompt_to_agent_input|tool_use": 12,
+      "task_to_agent_input|initialization": 2285,
+      "task_to_agent_input|reasoning": 410159,
+      "task_to_agent_input|temporal": 56937,
+      "task_to_agent_input|tool_use": 18,
+      "task_to_agent|initialization": 2355,
+      "task_to_agent|reasoning": 12919,
+      "task_to_agent|temporal": 2303,
+      "task_to_agent|tool_use": 10,
+      "temporal_self|initialization": 2272,
+      "temporal_self|reasoning": 12841,
+      "temporal_self|temporal": 330154,
+      "temporal_self|tool_use": 14,
+      "tool_to_observation|initialization": 2409,
+      "tool_to_observation|reasoning": 12871,
+      "tool_to_observation|temporal": 2300,
+      "tool_to_observation|tool_use": 21
+    },
+    "by_hard_negative_type": {
+      "semantic_unsupported": 212468,
+      "state_inconsistent": 156649,
+      "task_intent_mismatch": 210683,
+      "temporal_context_mismatch": 350230
+    }
+  }
+}

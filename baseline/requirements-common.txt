@@ -1,0 +1,18 @@
+# Common runtime dependencies for G-Safeguard and BlindGuard.
+# Install PyTorch / PyG wheels that match your platform first if pip cannot
+# resolve torch-scatter or torch-sparse automatically.
+einops
+networkx
+numpy
+openai
+pandas
+pyarrow
+requests
+scikit-learn
+scipy
+sentence-transformers
+torch
+torch-geometric
+torch-scatter
+torch-sparse
+tqdm

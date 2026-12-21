@@ -8,6 +8,7 @@
 | `evaluate_cdea.py` | Evaluate edge detection and agent-level top-3 AUC. |
 | `attribute_mapg.py` | Run root-cause attribution with a live or offline Proxy. |
 | `plan_recovery.py` | Build a minimal-impact recovery plan from attributed root causes. |
+| `convert_legacy_transitions.py` | Convert legacy transition JSONL files to the current sample schema. |
 
 All scripts write outputs only to caller-specified paths. Prefer ignored output directories such as `artifacts/` and `runs/`.
 
