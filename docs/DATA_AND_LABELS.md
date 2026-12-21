@@ -10,7 +10,11 @@ CDEA models three attack categories and six task settings:
 | Tool Attack (TA) | InjecAgent-style tool-misuse tasks |
 | Memory Attack (MA) | PoisonRAG-style MSMARCO contamination, CSQA memory attack |
 
-Multi-turn workflows are recorded as MAPGs. The full benchmark dataset is large and is not bundled in this repository; local data can be placed under `data/` or `datasets/`. Small sample datasets are included under `datasets/` for format reference and local runs.
+Multi-turn workflows are recorded as MAPGs. The full dataset is hosted at:
+
+https://huggingface.co/datasets/Pursuit-2936/causal-guard
+
+It contains `runtime_v0/macig/` (5,160 MAPG graphs) and `infeasible_v2/transitions/` (train 2,683,765, valid 474,787, test 229,894 samples), together with manifests and summaries. Small local sample datasets are included under `datasets/` for format reference.
 
 ## Edge Labels
 

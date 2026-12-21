@@ -293,9 +293,17 @@ python scripts/plan_recovery.py \
 
 The recovery plan includes root-cause IDs, remediation actions, downstream impact closure, nearest clean checkpoint, replay order, verification checks, and any supplied diagnoses.
 
-## Included Datasets
+## Full Dataset
 
-The repository includes small datasets for immediate use and format reference:
+The full dataset is hosted on Hugging Face Datasets:
+
+- Repository: https://huggingface.co/datasets/Pursuit-2936/causal-guard
+- Contents:
+  - `runtime_v0/macig/`: 5,160 MAPG graphs (train 4,080, valid 720, test 360)
+  - `infeasible_v2/transitions/`: train 2,683,765, valid 474,787, and test 229,894 transition samples
+  - `manifest.jsonl` and `summary.json` files for both versions
+
+The complete transition dataset is tens of gigabytes. The repository below includes small local datasets for immediate use and format reference:
 
 | Path | Description |
 |---|---|
