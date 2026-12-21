@@ -1,8 +1,7 @@
 # Causal-Guard
 
-Reference implementation of **Causal-Guard**, a provenance-guided runtime defense framework for black-box LLM-based multi-agent systems (MAS), accompanying the manuscript *Causal-Guard: A Provenance-Guided Runtime Defense Framework for Multi-Agent LLM Systems*.
+Reference implementation of **Causal-Guard**, a provenance-guided runtime defense framework for black-box LLM-based multi-agent systems (MAS).
 
-The code base follows the paper terminology and implementation section:
 
 1. **Stage I — Runtime Monitoring and MAPG Construction:** records observable runtime events and incrementally builds a Multi-Agent Provenance Graph (MAPG) with structure-aware chunking.
 2. **Stage II — Dynamic Edge Anomaly Detection (CDEA):** scores each candidate edge against the preceding MAPG with a typed temporal GNN, a History Transformer, candidate-to-history cross-attention, and six feasibility heads.
