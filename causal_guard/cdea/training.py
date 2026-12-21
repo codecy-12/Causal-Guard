@@ -47,7 +47,7 @@ def train_cdea(
     text_dim: int = 128,
     max_samples: int | None = None,
 ) -> tuple[CDEAModel, MAPGTensorizer, TrainingReport]:
-    """Train CDEA with the paper's multi-task objective.
+    """Train CDEA with the multi-task objective.
 
     This compact reference loop processes one candidate edge per optimization
     step.  The full-scale implementation batches cached graph tensors and uses

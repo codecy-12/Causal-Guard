@@ -27,7 +27,7 @@ class IdFactory:
 class MAPGBuilder:
     """Build a MAPG from runtime events.
 
-    Supported event types intentionally mirror the paper plan:
+    Supported event types:
     `agent_state`, `message`, `memory`, `external_chunk`, `tool_call`,
     `tool_observation`, and `tool_result`.
     """

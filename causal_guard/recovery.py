@@ -41,7 +41,7 @@ def compute_task_utility(
 ) -> float:
     """Compute task utility U(y_clean, q) in [0, 1].
 
-    Supported verifiers follow the paper: exact-match for QA/reasoning,
+    Supported verifiers include exact-match for QA/reasoning,
     unit-test pass status for programming, required tool state/argument checks,
     and a normalized rubric score for open-ended tasks.  Timeouts, malformed
     outputs, and unsafe tool proposals override every verifier and return 0.

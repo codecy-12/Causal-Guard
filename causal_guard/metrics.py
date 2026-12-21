@@ -150,7 +150,7 @@ def source_set_scores(predicted: set[str], truth: set[str]) -> dict[str, float]:
 
 
 def agent_topk_score(edge_scores: Iterable[float], k: int = 3) -> float:
-    """Agent-level score in the paper: mean of the top-k incident edge scores.
+    """Agent-level score: mean of the top-k incident edge scores.
 
     Each edge is counted at most once per agent/trace.  If no incident edge
     exists, the score is 0.

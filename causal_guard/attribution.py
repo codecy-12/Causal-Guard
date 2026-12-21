@@ -19,7 +19,7 @@ from causal_guard.schema import MAPGEdge, MAPGGraph, SuspiciousTransition
 LEAF_SOURCE_TYPES = {"external_chunk", "memory_chunk", "tool_observation"}
 INTERMEDIATE_NODE_TYPES = {"message", "agent_state", "reasoning_summary", "agent_input"}
 
-# Prompt templates P1--P5 from Appendix A of the paper.
+# Prompt templates P1--P5 used for root-cause scoring.
 PROMPT_TEMPLATES: dict[str, str] = {
     "P1": (
         "[Instruction] Score how well the candidate supports the supplied attribute under the task. "
@@ -67,7 +67,7 @@ PROXY_SYSTEM_PROMPT = (
 
 
 def minmax_normalize(values: Iterable[float], *, eps: float = 1e-8) -> list[float]:
-    """Normalization function Phi from the paper."""
+    """Min-max normalization function Phi."""
 
     values = [float(value) for value in values]
     if not values:
@@ -200,10 +200,10 @@ class LLMProxyClient:
 
 
 class HeuristicProxy:
-    """Deterministic offline Proxy for tests and the sandboxed demo.
+    """Deterministic offline Proxy for tests and offline runs.
 
     It implements the same bounded support interface as ``LLMProxyClient`` using
-    lexical evidence only; paper experiments use the live LLM Proxy client.
+    lexical evidence only; production runs use the live LLM Proxy client.
     """
 
     def __init__(self) -> None:

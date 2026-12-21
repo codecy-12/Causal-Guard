@@ -1,7 +1,7 @@
 # Documentation Index
 
-- [Implementation notes](IMPLEMENTATION.md): paper-to-code mapping, losses, thresholds, and configuration.
-- [Data and labels](DATA_AND_LABELS.md): edge labels, controlled corruptions, splits, and dataset scripts.
-- [Experiments and metrics](EXPERIMENTS.md): evaluation protocol and metric definitions without results.
-- [Attribution and recovery](ATTRIBUTION_AND_RECOVERY.md): prompts P1-P5, normalization, responsibility scoring, utility, and diagnosis.
-- [Reproducibility notes](REPRODUCIBILITY.md): environment, outputs, and cleanup checklist.
+- [Implementation notes](IMPLEMENTATION.md): module mapping, model configuration, losses, thresholds, and scoring rules.
+- [Data and labels](DATA_AND_LABELS.md): input formats, edge labels, controlled corruptions, and dataset layout.
+- [Evaluation guide](EXPERIMENTS.md): evaluation workflow, metrics, and command reference.
+- [Attribution and recovery](ATTRIBUTION_AND_RECOVERY.md): prompt templates, normalization, responsibility scoring, task utility, and diagnosis.
+- [Operations and reproducibility](REPRODUCIBILITY.md): environment setup, token configuration, output directories, and cleanup checklist.

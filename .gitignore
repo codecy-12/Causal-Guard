@@ -12,7 +12,6 @@ venv/
 !.env.example
 
 data/
-datasets/
 cache/
 checkpoints/
 runs/

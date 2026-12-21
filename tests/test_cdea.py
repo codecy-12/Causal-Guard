@@ -18,7 +18,7 @@ from causal_guard.io import load_runtime_events
 from causal_guard.mapg import MAPGBuilder
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
-TRACE_PATH = PROJECT_DIR / "examples" / "software_release_trace.jsonl"
+TRACE_PATH = PROJECT_DIR / "datasets" / "runtime_logs" / "software_release_trace.jsonl"
 
 
 class CDEATest(unittest.TestCase):

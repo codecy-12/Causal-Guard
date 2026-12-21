@@ -41,7 +41,7 @@ class AttributionTest(unittest.TestCase):
             self.assertIn("[Instruction]", template)
             self.assertIn("[Output]", template)
 
-    def test_minmax_normalization_matches_paper(self) -> None:
+    def test_minmax_normalization_matches_spec(self) -> None:
         normalized = minmax_normalize([0.2, 0.4, 0.6])
         self.assertAlmostEqual(normalized[0], 0.0)
         self.assertAlmostEqual(normalized[1], 0.5, places=6)

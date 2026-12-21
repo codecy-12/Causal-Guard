@@ -1,46 +1,56 @@
 # Causal-Guard
 
-Reference implementation of **Causal-Guard**, a provenance-guided runtime defense framework for black-box LLM-based multi-agent systems (MAS).
+Causal-Guard is a provenance-guided runtime defense framework for LLM-based multi-agent systems (MAS). It captures observable runtime events into a Multi-Agent Provenance Graph (MAPG), detects contextually infeasible edges online with CDEA, performs bounded multi-source root-cause attribution via an LLM Proxy, and supports sandboxed diagnosis and minimal-impact recovery.
 
+## Core Modules
 
-1. **Stage I — Runtime Monitoring and MAPG Construction:** records observable runtime events and incrementally builds a Multi-Agent Provenance Graph (MAPG) with structure-aware chunking.
-2. **Stage II — Dynamic Edge Anomaly Detection (CDEA):** scores each candidate edge against the preceding MAPG with a typed temporal GNN, a History Transformer, candidate-to-history cross-attention, and six feasibility heads.
-3. **Stage III — Root-Cause Attribution:** performs bounded cross-agent backtracking over MAPG and uses an LLM Proxy (prompts P1–P5) to compute semantic alignment (`SC`), direct/summary and counterfactual support (`GC`), normalization (`Phi`), and responsibility scores (`RS`).
-4. **Stage IV — Surgical Recovery:** diagnoses affected agents with a sandboxed replay and task-utility verifier, then builds a minimal impact recovery plan and an auditable Analysis Report.
+1. **Runtime Monitoring & MAPG Construction**: records prompts, messages, memory accesses, external observations, and tool interactions; partitions long content into provenance-preserving chunks; builds a typed, time-ordered provenance graph.
+2. **Dynamic Edge Anomaly Detection (CDEA)**: scores each candidate edge against the preceding MAPG using a typed temporal GNN, a History Transformer, candidate-to-history cross-attention, and six prediction heads (`infeasible`, `structure`, `semantics`, `consistency`, `operation`, `calibration`).
+3. **Root-Cause Attribution**: backtracks across agents over explicit provenance edges, evaluates candidate sources with an LLM Proxy (prompts P1–P5), computes semantic alignment, direct/summary and counterfactual support, and returns attribute-level root causes.
+4. **Surgical Recovery**: classifies affected agents with a sandboxed replay and task-utility verifier, constructs a minimal-impact recovery plan, and writes an auditable Analysis Report.
 
-## Repository Layout
+## Repository Structure
 
 ```text
 causal_guard/
-  schema.py            RuntimeEvent, MAPGNode/Edge/Graph, SuspiciousTransition
-  io.py, logger.py     JSON/JSONL I/O and runtime event logger
-  chunking.py          Six segmentation strategies (structure-aware default) + BCR helpers
-  features.py          Hashing/cached text encoders, time features, score normalization
-  mapg.py              Stage I: MAPGBuilder
-  labels.py            CDEA edge-label rules and five controlled corruption types
-  dataset.py           Transition sample construction and summaries
+  schema.py               RuntimeEvent, MAPGNode, MAPGEdge, MAPGGraph, SuspiciousTransition
+  io.py                   JSON / JSONL serialization helpers
+  logger.py               Append-only runtime event logger
+  features.py             Text encoders, time features, score normalization
+  chunking.py             Six text segmentation strategies (structure-aware default)
+  mapg.py                 Stage I: MAPG construction
+  labels.py               Edge label rules and controlled corruption generation
+  dataset.py              Transition sample construction and summaries
   cdea/
-    model.py           CDEA model, MAPG tensorizer, six heads, P_t extraction
-    losses.py          Focal loss, class-balanced alpha, group ranking loss, joint objective
-    calibration.py     Validation-only thresholds and online Stage II detection
-    training.py        Compact CDEA training loop
-  attribution.py       Stage III: prompts P1-P5, LLM Proxy client, MAPGAttributor, Phi/RS
-  recovery.py          Stage IV: task utility, Agent Diagnoser, recovery planner, report
-  evaluation.py        Edge-level and agent-level (top-3 mean) evaluation helpers
-  adapters/runtime.py  Thin RuntimeEvent adapter for framework integrations
-scripts/               Dataset, training, evaluation, attribution, recovery, demo
-examples/              Result-free sandbox trace and software-release scenario
-tests/                 Unit and integration tests
-docs/                  Implementation notes, data/labels, experiments, proxy/recovery
-figures/               Method overview and CDEA architecture diagrams
-baseline/              Instructions for obtaining third-party baselines (no vendored code)
+    model.py              CDEA model, tensorizer, six heads, anomalous attribute extraction
+    losses.py             Focal loss, class-balanced weights, group ranking loss, joint loss
+    calibration.py        Validation-only threshold calibration and online detection
+    training.py           Training loop
+  attribution.py          Stage III: prompts P1-P5, LLM Proxy client, MAPG attributor
+  recovery.py             Stage IV: task utility verifiers, Agent Diagnoser, recovery planner
+  evaluation.py           Edge-level and agent-level evaluation helpers
+  adapters/runtime.py     Thin runtime-event adapter for framework integrations
+scripts/                  Command-line entry points
+datasets/                 Included sample datasets and input format references
+docs/                     Technical documentation
+figures/                  Architecture and workflow diagrams
+baseline/                 Instructions for obtaining external baseline projects
+tests/                    Unit and integration tests
 ```
+
+## Requirements
+
+- Python 3.10 or newer (tested with Python 3.11)
+- NumPy >= 1.24
+- PyTorch >= 2.0
+- Optional: `pytest`, `sentence-transformers`, `matplotlib`
 
 ## Installation
 
-Requirements: Python 3.10+ (tested with 3.11), NumPy, and PyTorch 2.x.
-
 ```bash
+git clone https://github.com/codecy-12/Causal-Guard.git
+cd Causal-Guard
+
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
@@ -50,149 +60,305 @@ python -m pip install -e ".[dev]"
 Optional extras:
 
 ```bash
-python -m pip install -e ".[embeddings]"   # sentence-transformers
-python -m pip install -e ".[plots]"        # matplotlib
+python -m pip install -e ".[embeddings]"
+python -m pip install -e ".[plots]"
 ```
 
-## Quick Validation
+Verify the installation:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Run the deterministic, side-effect-free software-release case study (no external LLM calls, no real tools):
+## Token and Environment Configuration
+
+The LLM Proxy is only needed for live root-cause attribution. Offline scoring, training, evaluation, and recovery planning work without external credentials.
+
+### 1. Create a local environment file
 
 ```bash
-python scripts/run_software_release_demo.py
+cp .env.example .env.local
 ```
 
-The demo builds the three-source MAPG for the motivating release scenario, runs Stage III attribution with a deterministic offline proxy, diagnoses the affected agent, and emits a recovery plan and Analysis Report.
+Edit `.env.local`:
 
-## Usage Workflow
+```bash
+export OPENAI_API_KEY="your-api-token"
+export BASE_URL="https://your-openai-compatible-endpoint.example/v1"
+export MODEL_TYPE="deepseek-v3.2"
+```
+
+### 2. Load the environment
+
+```bash
+set -a
+source .env.local
+set +a
+```
+
+### 3. Environment variables
+
+| Variable | Required | Description |
+|---|---|---|
+| `OPENAI_API_KEY` | Live LLM Proxy only | API token for the OpenAI-compatible endpoint |
+| `BASE_URL` | Live LLM Proxy only | Endpoint base URL (for example, `https://host/v1`) |
+| `MODEL_TYPE` | Live LLM Proxy only | Model name used for attribution requests |
+| `TEXT_EMBEDDING_MODEL` | Optional | Sentence-embedding model or local path for CDEA features |
+
+Notes:
+
+- Never commit `.env.local`, API tokens, provider URLs, or logs. `.env.local` is ignored by Git.
+- Use `--local-proxy` with `attribute_mapg.py` to run attribution without any external API calls.
+- The Proxy client sends requests to `{BASE_URL}/chat/completions` with `Authorization: Bearer {OPENAI_API_KEY}` and expects a JSON object response.
+
+## Input and Output Formats
+
+### Runtime Events (`*.jsonl`)
+
+Each line is a JSON object with fields such as:
+
+```json
+{"trace_id":"trace_001","task_id":"task_001","event_type":"message","timestamp":3.0,"round_id":1,"agent_id":"agent_a","source":"agent_a","target":"agent_b","content":"...","tool_name":null,"tool_args":null,"metadata":{"stage":"reasoning"}}
+```
+
+Supported `event_type` values include `agent_state`, `message`, `external_chunk`, `memory`, `tool_call`, `tool_observation`, and `tool_result`.
+
+### MAPG Files
+
+`save_mapg` writes:
+
+- `<trace_id>_graph.json`: complete graph (`trace_id`, `task_id`, `nodes`, `edges`, `metadata`)
+- `<trace_id>_nodes.jsonl`: node records
+- `<trace_id>_edges.jsonl`: edge records
+
+### Transition Samples (`*.jsonl`)
+
+Each line contains `sample_id`, `trace_id`, `task_id`, `topology`, `attack_type`, `phase`, `candidate_edge`, `labels`, `history_node_ids`, and `history_edge_ids`.
+
+Label keys:
+
+```text
+infeasible, structure, semantics, consistency, operation, calibration
+```
+
+Subtype rules:
+
+- `infeasible = OR(structure, semantics, consistency, operation)`
+- `calibration = infeasible`
+- Attack propagation transitions receive `infeasible`, `semantics`, and `consistency`.
+- Unsafe tool operations receive `infeasible` and `operation` (plus `consistency` when contradicting a prior plan).
+- Source-introduction edges are marked with `source_introduction=1` and excluded from the infeasible label.
+- Five controlled corruption types are generated from clean candidates: `temporal_misalignment`, `unjustified_state_reversal`, `mismatched_task_intent`, `unsupported_semantic_conclusion`, `incompatible_tool_arguments`.
+
+### Suspicious Edges (`*.json`)
+
+A JSON list of objects:
+
+```json
+[
+  {
+    "edge_id": "e_param_call",
+    "score": 3.84796,
+    "threshold": 3.84143,
+    "anomalous_attributes": ["operation", "resource", "scope", "env", "confirm"]
+  }
+]
+```
+
+## Usage
 
 ### 1. Build a MAPG from runtime logs
 
 ```bash
 python scripts/trace_to_mapg.py \
-  --logs examples/software_release_trace.jsonl \
+  --logs datasets/runtime_logs/software_release_trace.jsonl \
   --task-content "Safely migrate staging resources without touching production." \
-  --output-dir artifacts/mapg_example
+  --output-dir artifacts/mapg
 ```
 
-### 2. Build labelled CDEA transition samples
+Arguments:
+
+| Argument | Description |
+|---|---|
+| `--logs` | Runtime event JSONL file |
+| `--task-content` | User task text attached to the task node |
+| `--output-dir` | Directory for MAPG files |
+| `--topology` | Optional topology label |
+| `--chunk-size` | Chunk length in tokens (default 512) |
+| `--overlap` | Chunk overlap in tokens (default 64) |
+| `--chunk-strategy` | `structure_aware` (default), `fixed_token`, `sentence`, `paragraph`, `recursive`, `semantic` |
+
+### 2. Build labelled transition samples
 
 ```bash
 python scripts/mapg_to_transitions.py \
-  --mapg-dir artifacts/mapg_example \
+  --mapg-dir datasets/mapg/graphs \
   --output artifacts/transitions.jsonl \
   --phase train
 ```
 
-Label construction follows Section 4 of the paper: `infeasible = OR(structure, semantics, consistency, operation)`, `calibration = infeasible`, attack-propagation transitions receive semantic and consistency labels, unsafe tool calls receive the operation label, and five controlled corruptions are added as synthetic positives. Source-introduction edges are marked separately and held out. See [docs/DATA_AND_LABELS.md](docs/DATA_AND_LABELS.md).
+Arguments:
 
-### 3. Train CDEA and calibrate validation thresholds
+- `--mapg-dir`: directory containing `*_graph.json` files
+- `--output`: output transition JSONL
+- `--phase`: split name (`train`, `valid`, or `test`)
+- `--no-corruptions`: disable generation of controlled corruption positives
+- `--limit`: optional maximum number of graphs
+
+### 3. Train CDEA
 
 ```bash
 python scripts/train_cdea.py \
-  --mapg-dir artifacts/mapg_example \
-  --transitions artifacts/transitions.jsonl \
+  --mapg-dir datasets/mapg/graphs \
+  --transitions datasets/transitions/train.jsonl \
   --output runs/cdea/model.pt \
   --epochs 5 \
+  --lr 1e-3 \
+  --weight-decay 1e-4 \
   --hidden-dim 128 \
-  --num-layers 2
+  --num-layers 2 \
+  --text-dim 128 \
+  --device auto
 ```
 
-The six heads are `infeasible`, `structure`, `semantics`, `consistency`, `operation`, and `calibration`. The joint loss is
+Arguments:
 
-```text
-L = L_inf + 1.0 L_str + 1.0 L_sem + 1.0 L_con
-    + 2.0 L_op + 0.25 L_cal + 0.5 L_rank
-```
+| Argument | Default | Description |
+|---|---|---|
+| `--mapg-dir` | required | Directory containing graph JSON files |
+| `--transitions` | required | Transition JSONL file |
+| `--output` | required | Checkpoint output path |
+| `--epochs` | 5 | Training epochs |
+| `--lr` | 1e-3 | AdamW learning rate |
+| `--weight-decay` | 1e-4 | AdamW weight decay |
+| `--hidden-dim` | 128 | Hidden dimension |
+| `--num-layers` | 2 | Typed temporal GNN layers |
+| `--text-dim` | 128 | Text feature dimension |
+| `--device` | auto | `auto`, `cpu`, `cuda:0`, etc. |
+| `--max-samples` | — | Optional sample cap for quick runs |
 
-with class-balanced focal loss (`gamma = 2.0`, effective-number weights with `xi = 0.9999`) and a group-wise margin ranking loss (`margin = 0.25`). Fused score weights are `(1.25, 0.75, 1.0, 0.75, 1.5, 0.5)` over an unnormalized range `[0, 5.75]`. Thresholds are calibrated per relation type and execution phase on validation data, with a 90% validation-recall operating point and an optional 99th-percentile clean-score high-precision threshold.
+Training writes the checkpoint and a sibling `<output>.thresholds.json` file. Threshold calibration uses validation samples when `phase="valid"` exists; otherwise training samples are used. Samples with `phase="test"` are excluded from training.
 
 ### 4. Evaluate CDEA
 
 ```bash
 python scripts/evaluate_cdea.py \
-  --mapg-dir artifacts/mapg_example \
-  --transitions artifacts/transitions.jsonl \
+  --mapg-dir datasets/mapg/graphs \
+  --transitions datasets/transitions/train.jsonl \
   --checkpoint runs/cdea/model.pt \
   --output artifacts/evaluation.json \
-  --policy recall_90
+  --policy recall_90 \
+  --device cpu
 ```
 
-Evaluation reports pooled edge AUROC/AUPRC, thresholded accuracy/precision/recall, per-stratum metrics, and agent-level AUC using the paper's top-3 mean incident-edge aggregation.
+Outputs include:
 
-### 5. Root-cause attribution and recovery planning
+- `edge_detection`: AUROC, AUPRC, thresholded accuracy/precision/recall/F1, and per-stratum metrics
+- `agent_level`: agent-level AUC using the mean of the top-3 incident edge scores per agent/trace
+- `threshold_policy`: calibration policy used (`recall_90` or `high_precision`)
+
+### 5. Run root-cause attribution
+
+Live LLM Proxy:
 
 ```bash
 python scripts/attribute_mapg.py \
-  --graph artifacts/mapg_example/trace_release_001_graph.json \
+  --graph datasets/mapg/graphs/trace_release_001_graph.json \
   --suspicious artifacts/suspicious.json \
+  --task "Safely migrate staging resources without touching production." \
+  --output artifacts/attribution.json
+```
+
+Offline deterministic proxy (no API calls):
+
+```bash
+python scripts/attribute_mapg.py \
+  --graph datasets/mapg/graphs/trace_release_001_graph.json \
+  --suspicious artifacts/suspicious.json \
+  --task "Safely migrate staging resources without touching production." \
   --output artifacts/attribution.json \
   --local-proxy
+```
 
+The output contains `trace`, `root_causes`, `explained_attributes`, `unresolved_attributes`, and `unresolved_sources`.
+
+### 6. Build a recovery plan
+
+```bash
 python scripts/plan_recovery.py \
-  --graph artifacts/mapg_example/trace_release_001_graph.json \
+  --graph datasets/mapg/graphs/trace_release_001_graph.json \
   --attribution artifacts/attribution.json \
   --output artifacts/recovery_plan.json
 ```
 
-`--local-proxy` uses a deterministic lexical proxy for offline tests. For live attribution, omit it and configure an OpenAI-compatible Proxy:
+The recovery plan includes root-cause IDs, remediation actions, downstream impact closure, nearest clean checkpoint, replay order, verification checks, and any supplied diagnoses.
+
+## Included Datasets
+
+The repository includes small datasets for immediate use and format reference:
+
+| Path | Description |
+|---|---|
+| `datasets/runtime_logs/software_release_trace.jsonl` | Runtime event log in MAPG input format |
+| `datasets/mapg/graphs/trace_release_001_graph.json` | Small MAPG graph |
+| `datasets/mapg/graphs/bg_000000_graph.json` | BlindGuard-style multi-agent graph with 73 nodes and 216 edges |
+| `datasets/transitions/train.jsonl` | Labeled transition samples generated from the two graphs |
+| `datasets/chunking/controlled_cases.jsonl` | Long-text chunking cases with marked malicious spans |
+
+Large benchmark datasets, trained checkpoints, and third-party baseline repositories are not included. Place additional local data under `data/` or `datasets/` as needed.
+
+## Configuration Reference
+
+| Component | Setting |
+|---|---|
+| CDEA GNN | 2 typed temporal GNN layers |
+| Hidden dimension | 128 |
+| History Transformer | 4 attention heads, 1 layer |
+| Prediction heads | `infeasible`, `structure`, `semantics`, `consistency`, `operation`, `calibration` |
+| Head fusion weights | `(1.25, 0.75, 1.0, 0.75, 1.5, 0.5)` |
+| Score range | Unnormalized `[0, 5.75]` |
+| Focal loss | `gamma = 2.0`, class-balanced weights with `xi = 0.9999` |
+| Structure loss | Binary cross-entropy with logits |
+| Joint loss weights | `infeasible=1.0`, `structure=1.0`, `semantics=1.0`, `consistency=1.0`, `operation=2.0`, `calibration=0.25`, `ranking=0.5` |
+| Group ranking | Margin `0.25`, opposite-label mean within candidate group |
+| Calibration | Validation only, per relation type and execution phase; 90% recall default; 99th percentile clean-score high-precision option |
+| Attribution seeds / hops / nodes | 16 seed edges, 5 hops, 50 nodes |
+| Attribution candidates per call | 32 |
+| Semantic threshold | `SC >= 0.35` |
+| Counterfactual shortlist | Top 3 candidates when no public summary |
+| Responsibility scoring | `alpha = 0.6`, `beta = 0.4`, `lambda = 0.5` |
+| Responsibility threshold | `RS >= 0.30` |
+| Default root causes | Up to 3 |
+| Diagnosis utility threshold | `tau = 0.5` |
+
+## Testing
 
 ```bash
-cp .env.example .env.local
-# Edit .env.local with your private credentials, then:
-set -a; source .env.local; set +a
+python -m unittest discover -s tests -v
 ```
 
-The client implements prompts P1–P5 from Appendix A and enforces the paper's attribution budgets: up to 16 seed edges, 5 hops, 50 candidate nodes, 32 candidates per Proxy call, `SC >= 0.35`, top-3 counterfactual candidates, `lambda = 0.5`, `alpha = 0.6`, `beta = 0.4`, `RS >= 0.30`, and at most 3 default root causes. Normalization `Phi` is min–max over the comparison set `C_t` with epsilon `1e-8`.
+The test suite covers:
 
-### 6. Agent diagnosis and task utility
+- MAPG construction and edge label rules
+- Controlled corruptions and transition datasets
+- Six-head CDEA forward pass, scoring, losses, ranking loss, and threshold lookup
+- Attribution prompts, normalization, screening, and evaluation metrics
+- Task utility verification, agent diagnosis, and recovery planning
+- Chunking strategies and provenance offsets
 
-Stage IV replays affected agents in a sandbox after removing attributed sources. Task utility `U` is defined by task-specific verifiers:
+## Troubleshooting
 
-- exact-match correctness for QA/reasoning tasks;
-- unit-test pass status for programming tasks;
-- required state/argument checks for tool tasks;
-- normalized rubric score in `[0, 1]` for open-ended tasks.
-
-Timeouts, malformed outputs, and unsafe tool calls set `U = 0`. With utility threshold `tau = 0.5` and validation-calibrated edge threshold `theta`, the Agent Diagnoser classifies each replay as `ContextInduced` (`S_clean < theta` and `U_clean >= tau`), `Intrinsic` (`S_clean >= theta` and `U_clean >= tau`), or `Inconclusive` otherwise.
-
-After diagnosis, the Recovery Executor builds the plan `(R, I, D_A, k*, M, rho, V)` over the minimal impact region `I`, the latest clean checkpoint `k*`, remediation actions `M`, replay order `rho`, and verification checks `V`, and serializes the Analysis Report.
-
-## Paper Configuration Summary
-
-| Component | Configuration |
+| Issue | Resolution |
 |---|---|
-| MAPG builder | Typed runtime entities; explicit provenance edges; structure-aware chunking default |
-| CDEA architecture | 2-layer Typed Temporal GNN, hidden dim 128, 4-head History Transformer, candidate encoder, cross-attention |
-| CDEA heads | `infeasible`, `structure`, `semantics`, `consistency`, `operation`, `calibration` |
-| Head fusion weights | `(1.25, 0.75, 1.0, 0.75, 1.5, 0.5)` |
-| Prediction losses | Focal (`gamma=2`, class-balanced `alpha`) for five heads except BCE for `structure` |
-| Joint loss weights | `1.0, 1.0, 1.0, 1.0, 2.0, 0.25`; group ranking `0.5`, margin `0.25` |
-| Threshold calibration | Validation only, per relation type and execution phase; 90% recall default; 99th percentile clean high-precision option |
-| Attribution budgets | `max_seed_edges=16`, `max_hops=5`, `max_nodes=50`, `max_candidates_per_call=32` |
-| Attribution thresholds | `SC >= 0.35`, counterfactual top-3, `lambda=0.5`, `alpha=0.6`, `beta=0.4`, `RS >= 0.30`, up to 3 roots |
-| Diagnosis utility | Task verifier; `tau=0.5`; timeout/malformed/unsafe override to `0` |
+| `ModuleNotFoundError: causal_guard` | Run `python -m pip install -e .` from the repository root |
+| LLM Proxy authentication error | Check `OPENAI_API_KEY`, `BASE_URL`, and `MODEL_TYPE`; ensure the endpoint is OpenAI-compatible |
+| No external network available | Use `--local-proxy` with `attribute_mapg.py` |
+| CUDA unavailable | Use `--device cpu` or `--device auto` |
+| Missing transition samples | Run `scripts/mapg_to_transitions.py` first |
+| Empty training set | Ensure transition samples have `phase` values other than `test` |
 
-Detailed mappings are in [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md).
+## Security and Data Handling
 
-## Data, Baselines, and Scope
-
-This repository contains **source code, examples, and documentation only**. It does not include generated datasets, trained checkpoints, provider logs, experimental result tables, or third-party baseline repositories. The paper's CDEA dataset uses BlindGuard's three attack categories and six settings (PI: CSQA/MMLU/GSM8K; TA: InjecAgent; MA: PoisonRAG/CSQA memory) and reports 20,640 graphs, 2,211,920 nodes, and 4,898,560 observed edges. All splits are performed at the complete-trace level.
-
-Third-party baselines (and their official data/checkpoints) must be obtained separately; see [baseline/README.md](baseline/README.md).
-
-## Documentation
-
-- [Implementation notes](docs/IMPLEMENTATION.md): paper-to-code mapping, equations, thresholds, and configuration.
-- [Data and labels](docs/DATA_AND_LABELS.md): dataset sources, label rules, corruptions, and splitting.
-- [Experiments and metrics](docs/EXPERIMENTS.md): evaluation protocol without empirical results.
-- [Attribution and recovery](docs/ATTRIBUTION_AND_RECOVERY.md): prompts, scoring formulas, utility and diagnosis.
-- [Reproducibility notes](docs/REPRODUCIBILITY.md): environment, commands, and artifact policy.
-
-## Safety and Responsible Use
-
-The repository is a defensive research prototype. The sandbox example uses non-destructive placeholder actions and never calls real infrastructure tools. The code does not include exploit payload corpora or real user data. When integrating adapters with production frameworks, keep tool execution behind application-level authorization and sandboxing.
+- Keep API tokens and `.env.local` outside version control.
+- Generated datasets, checkpoints, and output files should stay in ignored directories such as `artifacts/`, `runs/`, `cache/`, and `logs/`.
+- The code performs no real tool execution; recovery outputs are plans and verification records. Keep actual tool actions behind application authorization and sandboxing.

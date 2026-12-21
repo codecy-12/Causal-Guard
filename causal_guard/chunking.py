@@ -56,7 +56,7 @@ def chunk_text(
 ) -> list[TextChunk]:
     """Split text into provenance-preserving chunks.
 
-    The default is structure-aware chunking, matching the paper.
+    The default is structure-aware chunking.
     Semantic splitting accepts an optional embedding function; a deterministic
     hashed lexical embedding is used when no external model is configured.
     """

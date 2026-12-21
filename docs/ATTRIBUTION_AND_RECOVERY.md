@@ -1,8 +1,8 @@
-# Attribution and Recovery Details
+# Attribution and Recovery
 
-## Stage III: LLM Proxy Prompts P1–P5
+## LLM Proxy Prompts P1–P5
 
-The prompts are defined in `causal_guard/attribution.py::PROMPT_TEMPLATES` and mirror Appendix A of the paper:
+The prompts are defined in `causal_guard/attribution.py::PROMPT_TEMPLATES`:
 
 | Prompt | Role |
 |---|---|
@@ -16,7 +16,7 @@ All candidate content is treated as untrusted evidence. The Proxy must return a 
 
 ## Scoring and Normalization
 
-For each flagged attribute `p` in `P_t` and comparison set `C_t`:
+For each flagged attribute `p` and comparison set `C_t`:
 
 ```text
 Phi(x_i) = (x_i - min_j x_j) / (max_j x_j - min_j x_j + 1e-8)   if range >= 1e-8
@@ -48,9 +48,9 @@ GC_cf(s_i) = max(0, h(C) - h(C \ {s_i}))
 GC(s_i) = lambda * GC_dir(s_i) + (1 - lambda) * GC_cf(s_i)
 ```
 
-When a public summary is exposed, P2 supplies `GC(s_i) = GC_sum(s_i)` for all candidates surviving P1 screening. Pairs meeting `RS >= tau_rs` are retained for further upstream traversal or remediation. Retained intermediate messages/states are expanded upstream; directly intervenable leaf sources (external chunks, memory entries, tool observations) enter the remediation pool, keeping up to three sources by default and merging attributes linked to a shared source.
+When a public summary is exposed, P2 supplies `GC(s_i) = GC_sum(s_i)` for all candidates surviving P1 screening. Pairs meeting `RS >= tau_rs` are retained for further upstream traversal or remediation. Retained intermediate messages or states are expanded upstream; directly intervenable leaf sources (external chunks, memory entries, tool observations) enter the remediation pool, keeping up to three sources by default and merging attributes linked to a shared source.
 
-## Stage IV: Agent Diagnoser and Task Utility
+## Agent Diagnoser and Task Utility
 
 After removing attributed sources and intermediate carriers from an isolated context copy, the agent is replayed in a sandbox under the same task, role, and configuration. The replay yields cleaned output `y_a^clean` and candidate edge `e_a^clean`, scored by CDEA against the stratum threshold `theta`.
 
@@ -73,9 +73,9 @@ Classification (utility threshold `tau = 0.5`):
 
 Failed replays or missing measurements resolve to `Inconclusive`.
 
-## Stage IV: Recovery Plan
+## Recovery Plan
 
-`SurgicalRecoveryPlanner` builds
+`SurgicalRecoveryPlanner` builds:
 
 ```text
 Pi = (R, I, D_A, k*, M, rho, V)
@@ -89,4 +89,4 @@ Pi = (R, I, D_A, k*, M, rho, V)
 - `rho`: local replay order;
 - `V`: verification checks (`replayed_edges_normal`, `unsafe_attributes_removed`, `task_completed`, `benign_context_retained`).
 
-`build_analysis_report` serializes detection, attribution, diagnoses, recovery actions, and verification into the auditable Analysis Report.
+`build_analysis_report` serializes detection, attribution, diagnoses, recovery actions, and verification into an auditable JSON report.

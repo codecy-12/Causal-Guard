@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train CDEA with the paper's six-head objective and calibrate thresholds."""
+"""Train CDEA with the six-head objective and calibrate thresholds."""
 
 from __future__ import annotations
 

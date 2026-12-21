@@ -1,4 +1,4 @@
-"""Training objectives for CDEA (Section 4, Prediction Losses and Group Ranking)."""
+"""Training losses for CDEA: prediction losses and group ranking."""
 
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ def effective_number(count: int, xi: float = 0.9999) -> float:
 
 
 def class_balanced_alpha(pos_count: int, neg_count: int, xi: float = 0.9999) -> float:
-    """Class-balanced positive-class weight following the paper.
+    """Class-balanced positive-class weight.
 
     Weights are proportional to the inverse effective number of examples,
     ``(1 - xi^n) / (1 - xi)``, and normalized to sum to one per head.  The
@@ -88,7 +88,7 @@ def group_ranking_loss(
     *,
     margin: float = 0.25,
 ) -> torch.Tensor:
-    """Group-wise margin ranking loss from the paper.
+    """Group-wise margin ranking loss.
 
     For each candidate ``i`` with at least one opposite-label reference in the
     same candidate group, ``mean_opp`` is the mean fused score of those

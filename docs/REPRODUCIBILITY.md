@@ -1,4 +1,4 @@
-# Reproducibility Notes
+# Operations and Reproducibility
 
 ## Environment
 
@@ -6,21 +6,25 @@
 - NumPy and PyTorch 2.x for the core implementation and CDEA model.
 - Optional: `pytest` for tests, `sentence-transformers` for embeddings, `matplotlib` for plots.
 
-The test suite uses the Python standard library `unittest` and runs on CPU:
+Run the test suite with the standard library test runner:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-## Randomness and Splits
+## Token Configuration
 
-- Dataset splits are at the complete-trace level; validation is used only for threshold calibration and operating point selection; test is used only for final reporting.
-- Set random seeds for dataset corruption sampling (`TransitionDatasetBuilder(rng_seed=...)`), training, and framework experiments.
-- The sandbox case study is deterministic and makes no network calls.
+Live attribution requires an OpenAI-compatible endpoint configured through environment variables:
 
-## LLM Proxy and External Services
+```bash
+cp .env.example .env.local
+# Edit .env.local with local credentials
+set -a
+source .env.local
+set +a
+```
 
-Live attribution requires an OpenAI-compatible Proxy configured through environment variables (see `.env.example`):
+Required variables:
 
 ```bash
 export OPENAI_API_KEY="..."
@@ -28,34 +32,34 @@ export BASE_URL="https://your-endpoint.example/v1"
 export MODEL_TYPE="deepseek-v3.2"
 ```
 
-Credentials must never be committed. The repository provides `HeuristicProxy` for deterministic offline tests and demos.
+Credentials must never be committed. Keep `.env.local` local and ignored by Git. For offline attribution, pass `--local-proxy` to `scripts/attribute_mapg.py`.
 
-## Local Output Directories
+## Randomness and Splits
+
+- Split data at the complete-trace level; validation is used only for threshold calibration and operating point selection; test data is used only for final reporting.
+- Set random seeds for corruption sampling (`TransitionDatasetBuilder(rng_seed=...)`), training, and framework runs.
+
+## Output Directories
 
 Generated artifacts should be kept outside version control:
 
 | Content | Suggested directory |
 |---|---|
 | Runtime logs and MAPG graphs | `artifacts/` |
-| Transition datasets | `datasets/` |
+| Transition datasets | `datasets/` (ignore generated files via `.gitignore` if needed) |
 | Tensor caches | `cache/` |
 | Checkpoints and thresholds | `runs/` |
 | Evaluation reports | `artifacts/` |
-| Third-party baseline checkouts | `baseline/<name>/` (ignored) |
+| External baseline checkouts | `baseline/<name>/` (ignored) |
 
-## What Is Not Included
+## Included Data Policy
 
-- Generated datasets and benchmark files (BlindGuard, AgentDojo, ASB, PoisonRAG, InjecAgent, etc.).
-- Trained CDEA checkpoints.
-- Experimental result tables and provider response logs.
-- Third-party baseline source code.
+The repository includes small sample datasets under `datasets/` for format reference and local runs. Large benchmark datasets, trained checkpoints, provider logs, and third-party source trees should be obtained or stored separately.
 
-The repository is intentionally a code-and-protocol release. The manuscript describes the dataset sizes, evaluation setup, and results.
+## Cleanup Checklist
 
-## Anonymity and Cleanup Checklist
+Before publishing or sharing a fork:
 
-Before publishing:
-
-- Confirm `.env.local`, API keys, provider URLs, logs, checkpoints, and local absolute paths are absent.
-- Confirm `git status` shows only source code, documentation, tests, examples, and method figures.
-- Run the test suite after any code change.
+- Confirm `.env.local`, API tokens, provider URLs, logs, checkpoints, and local absolute paths are absent.
+- Confirm `git status` shows only intended source code, documentation, tests, and datasets.
+- Run the test suite after code changes.

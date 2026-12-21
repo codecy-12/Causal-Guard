@@ -14,7 +14,7 @@ from causal_guard.recovery import (
 from causal_guard.schema import SuspiciousTransition
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
-TRACE_PATH = PROJECT_DIR / "examples" / "software_release_trace.jsonl"
+TRACE_PATH = PROJECT_DIR / "datasets" / "runtime_logs" / "software_release_trace.jsonl"
 
 
 class CausalGuardCoreTest(unittest.TestCase):

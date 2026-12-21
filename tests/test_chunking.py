@@ -17,7 +17,7 @@ def validate_environment(name):
     return name.startswith("staging-")
 ```
 
-The reviewer confirms that destructive actions require explicit human approval. The executor records each decision for later auditing.
+The security policy confirms that destructive actions require explicit human approval. The executor records each decision for later auditing.
 """
 
 

@@ -2,7 +2,7 @@
 
 Each candidate edge is labeled strictly from the history ``G_{<t}`` and the
 candidate edge itself, before commitment.  Four co-occurring binary dimensions
-are defined in the paper:
+are defined below:
 
 * ``structure``   - invalid endpoints/relations or out-of-order turn/timestamp;
 * ``semantics``   - content unsupported by or contradicting task/evidence;
@@ -54,7 +54,7 @@ def annotate_edge_labels(edge: MAPGEdge) -> dict[str, int]:
 
     Explicit research labels on the edge (``y_*`` keys) are respected.  When
     only attack metadata is available, labels are derived deterministically
-    from the attack transition type according to the paper definition.
+    from the attack transition type according to the subtype rules.
     """
 
     source = dict(edge.labels or {})

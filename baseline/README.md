@@ -1,8 +1,7 @@
 # Third-Party Baselines
 
 This repository does not redistribute third-party baseline code, datasets, or
-checkpoints. Obtain them from the original projects and cite the corresponding
-papers:
+checkpoints. Obtain them from the original projects and cite the corresponding sources:
 
 - **BlindGuard** — `https://arxiv.org/abs/2508.08127` (dataset and benchmark settings)
 - **G-Safeguard** — `https://arxiv.org/abs/2502.11127`
