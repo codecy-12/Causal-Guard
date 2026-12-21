@@ -299,7 +299,9 @@ The full dataset is hosted on Hugging Face Datasets:
 
 - Repository: https://huggingface.co/datasets/Pursuit-2936/causal-guard
 - Contents:
-  - `runtime_v0/macig/`: 5,160 MAPG graphs (train 4,080, valid 720, test 360)
+  - `runtime_v0/macig_train.tar.gz`: 4,080 MAPG graphs (train)
+  - `runtime_v0/macig_valid.tar.gz`: 720 MAPG graphs (valid)
+  - `runtime_v0/macig_test.tar.gz`: 360 MAPG graphs (test)
   - `infeasible_v2/transitions/`: train 2,683,765, valid 474,787, and test 229,894 transition samples
   - `manifest.jsonl` and `summary.json` files for both versions
 
